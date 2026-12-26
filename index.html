@@ -1,0 +1,1806 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<title>オリーブヤング免税ガイド2026｜韓国旅行のコスメ買い物＆還付計算機</title>
+<meta name="description" content="韓国旅行のオリーブヤングでの買い物に使える免税（Tax Refund）計算機。₩15,000以上で即時還付OKか、いくら戻るかをすぐ計算。2026年の人気コスメ21選、買い物メモ、店員さんに見せる韓国語フレーズも。">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2d6a4f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="オリーブヤング免税ガイド2026">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="オリーブヤング免税ガイド2026｜免税計算機＆人気コスメ21選">
+<meta property="og:description" content="₩15,000以上で即時還付OKか、いくら戻るかをすぐ計算。2026年の人気コスメ、買い物メモ、店員さんに見せる韓国語フレーズを1ページにまとめました。">
+<meta property="og:url" content="https://tjs7635-lgtm.github.io/korea-tax-oliveyoung/">
+<meta property="og:image" content="https://tjs7635-lgtm.github.io/korea-tax-oliveyoung/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="オリーブヤング免税ガイド2026｜免税計算機＆人気コスメ21選">
+<meta name="twitter:description" content="₩15,000以上で即時還付OKか、いくら戻るかをすぐ計算。韓国旅行のコスメ買い物ガイド。">
+<meta name="twitter:image" content="https://tjs7635-lgtm.github.io/korea-tax-oliveyoung/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232d6a4f'/%3E%3Cpath d='M18 46c0-18 11-27 30-29-2 19-11 29-30 29z' fill='%2352b788'/%3E%3Cpath d='M18 46c6-9 13-15 22-21' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<!--
+  ══════════════════════════════════════════════════════════════════════
+   オリーブヤング免税ガイド2026（単一HTML・外部CDNなし）
+   ─ このファイル1つで GitHub Pages / Cloudflare Pages にそのまま公開可能 ─
+
+   ■ アフィリエイト（PR）枠の差し替え方法
+     下のガイドタブ内にある3つの <article data-affiliate-slot="…"> を探し、
+       1) data-affiliate-url="..."      にご自分のアフィリエイトURLを入れる
+       2) data-affiliate-enabled="true" に変更する
+       3) 必要なら data-affiliate-partner / title / desc / cta を書き換える
+     だけで、プレースホルダーが自動でリンクボタンに切り替わります。
+     対象スロット：
+       - klook-esim-arex      … Klook eSIM・空港鉄道（AREX）
+       - agoda-trip-hotel     … Agoda / Trip.com ソウルホテル
+       - qoo10-rakuten-cosme  … Qoo10 / 楽天 韓国コスメ比較
+   ■ 免税の計算ロジックは下部の app-script（id="app-script"）冒頭の RULES で管理
+     テスト: node tests/calc.test.mjs
+  ══════════════════════════════════════════════════════════════════════
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "オリーブヤング免税ガイド2026",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ja",
+      "description": "韓国旅行のオリーブヤングでの買い物に使える免税（Tax Refund）計算機と2026年の人気コスメ一覧、買い物メモ、店員さんに見せる韓国語フレーズ。",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "レシートを合算して₩15,000以上にできますか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "できません。免税は1枚のレシートごとに判定され、別々のレシートを足して₩15,000にすることはできません。買い物は1回にまとめると安心です。" }
+        },
+        {
+          "@type": "Question",
+          "name": "商品を開封したら還付はどうなりますか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "還付の条件は「購入から3か月以内に未開封・未使用で韓国から持ち出すこと」です。開封すると還付が取り消される場合があるので、使う分は帰国後に開けましょう。" }
+        },
+        {
+          "@type": "Question",
+          "name": "パスポートのコピーやスマホの写真でも大丈夫？",
+          "acceptedAnswer": { "@type": "Answer", "text": "原則としてパスポートの原本が必要です。会計の前にすぐ出せるよう準備しておくとスムーズです。" }
+        },
+        {
+          "@type": "Question",
+          "name": "オリーブヤング以外のお店（ダイソーなど）でも免税できますか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "「Tax Free」の表示がある加盟店なら同じように利用できます。レジでパスポートを見せて確認しましょう。店舗やレジによって対応が異なることがあります。" }
+        },
+        {
+          "@type": "Question",
+          "name": "₩1,000,000以上買ったときは？",
+          "acceptedAnswer": { "@type": "Answer", "text": "即時還付は使えません。市内の還付カウンターか、出発空港の還付カウンターで事後還付を受けます（1回のレシートで₩6,000,000以下）。購入品は未開封のまま持ち歩き、必要に応じて税関で確認を受けましょう。" }
+        },
+        {
+          "@type": "Question",
+          "name": "セール品や1+1の商品も免税の対象ですか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "対象です。割引後の実際の支払額が、1枚のレシートで₩15,000以上あれば利用できます。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#f6f3ea;
+    --card:#ffffff;
+    --ink:#1b2a22;
+    --ink-2:#415248;
+    --muted:#6f7c73;
+    --line:rgba(27,42,34,.10);
+    --line-strong:rgba(27,42,34,.17);
+    --green:#2d6a4f;
+    --green-400:#52b788;
+    --green-200:#b7e4c7;
+    --green-100:#dff3e7;
+    --green-50:#f0f8f3;
+    --amber:#8b5900;
+    --amber-bg:#fff1d6;
+    --red:#b0342a;
+    --red-bg:#fdebe9;
+    --blue:#285a97;
+    --blue-bg:#e8f1fb;
+    --gray:#5b6860;
+    --gray-bg:#edf0ed;
+    --shadow-sm:0 1px 2px rgba(23,40,31,.05),0 5px 14px rgba(23,40,31,.05);
+    --shadow:0 2px 4px rgba(23,40,31,.04),0 14px 32px rgba(23,40,31,.09);
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(900px 420px at 50% -160px, #e2f1e5 0%, rgba(226,241,229,0) 72%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Noto Sans CJK KR","Yu Gothic","Meiryo",system-ui,sans-serif;
+    font-size:15px;
+    line-height:1.65;
+    letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+    overflow-wrap:break-word;
+  }
+  button{font-family:inherit;color:inherit}
+  input{font-family:inherit}
+  [hidden]{display:none !important}
+  :focus-visible{outline:3px solid rgba(82,183,136,.6);outline-offset:2px}
+
+  /* ── top bar ── */
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(246,243,234,.88);backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:680px;margin:0 auto;height:54px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+  .brand-mark{width:32px;height:32px;border-radius:11px;background:linear-gradient(145deg,#2d6a4f,#52b788);display:grid;place-items:center;color:#fff;flex:none;box-shadow:0 4px 10px rgba(45,106,79,.28)}
+  .brand-text{min-width:0}
+  .brand-name{display:block;font-size:15px;font-weight:800;letter-spacing:.03em;line-height:1.25;white-space:nowrap}
+  .brand-sub{display:block;font-size:10px;color:var(--muted);line-height:1.3;letter-spacing:.02em;white-space:nowrap}
+  .pill-year{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--green);background:var(--green-100);border:1px solid rgba(45,106,79,.16);padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+  /* ── layout ── */
+  .wrap{max-width:680px;margin:0 auto;padding:14px 16px calc(96px + env(safe-area-inset-bottom))}
+  .panel{animation:fadeUp .24s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;scroll-behavior:auto}}
+
+  /* ── hero ── */
+  .hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px 18px;color:#fff;background:linear-gradient(140deg,#1f5239 0%,#2d6a4f 46%,#4fa67c 100%);box-shadow:0 14px 34px rgba(31,82,57,.28)}
+  .hero::before{content:"";position:absolute;right:-58px;top:-64px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.34),rgba(255,255,255,0) 62%);pointer-events:none}
+  .hero::after{content:"";position:absolute;right:20px;bottom:-52px;width:136px;height:136px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);pointer-events:none}
+  .hero-kicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);padding:4px 10px;border-radius:999px}
+  .hero h1{margin:12px 0 6px;font-size:29px;line-height:1.24;letter-spacing:.02em;font-weight:800}
+  .hero p{margin:0;font-size:13px;line-height:1.7;color:rgba(255,255,255,.9);max-width:30em;position:relative;z-index:1}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;position:relative;z-index:1}
+  .hero-chips span{font-size:11px;font-weight:700;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);padding:4px 9px;border-radius:8px;white-space:nowrap}
+
+  /* ── cards ── */
+  .card{background:var(--card);border-radius:var(--radius);padding:17px 16px;box-shadow:var(--shadow-sm);border:1px solid rgba(27,42,34,.06);margin-top:14px}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .card-title{margin:0;font-size:16px;font-weight:800;letter-spacing:.02em;line-height:1.4}
+  .card-title .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:8px;background:var(--green-100);color:var(--green);font-size:12px;font-weight:800;margin-right:6px;vertical-align:2px}
+  .card-sub{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .field-label{display:block;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+
+  /* ── money input ── */
+  .money-input{display:flex;align-items:center;gap:6px;margin-top:8px;background:var(--green-50);border:1.5px solid rgba(45,106,79,.24);border-radius:16px;padding:10px 14px;transition:border-color .15s,box-shadow .15s,background .15s}
+  .money-input:focus-within{border-color:var(--green-400);box-shadow:0 0 0 4px rgba(82,183,136,.18);background:#fff}
+  .money-input .won{font-size:20px;font-weight:800;color:var(--green);flex:none}
+  .money-input input{flex:1;min-width:0;width:100%;border:0;background:transparent;font-size:28px;font-weight:800;letter-spacing:.01em;color:var(--ink);outline:none;padding:0;line-height:1.25}
+  .money-input input::placeholder{color:#a9b7ae;font-weight:700}
+  .money-input.small{padding:7px 13px;border-radius:13px;background:#fff;border-color:var(--line-strong)}
+  .money-input.small:focus-within{border-color:var(--green-400);background:#fff}
+  .money-input.small input{font-size:19px}
+
+  /* ── chips ── */
+  .quick-row{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding:2px 0;scrollbar-width:none;-ms-overflow-style:none}
+  .quick-row::-webkit-scrollbar,.filter-row::-webkit-scrollbar{display:none}
+  .chip{appearance:none;border:1px solid var(--line-strong);background:#fff;color:var(--ink-2);font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;white-space:nowrap;cursor:pointer;min-height:38px;transition:background .15s,border-color .15s,color .15s,transform .08s;flex:none}
+  .chip:active{transform:scale(.97)}
+  .chip.is-active{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 12px rgba(45,106,79,.25)}
+
+  /* ── rate row ── */
+  .rate-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line-strong);flex-wrap:wrap}
+  .rate-row .rl{font-size:13px;font-weight:800;color:var(--ink-2)}
+  .rate-box{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:5px 9px}
+  .rate-box input{width:58px;border:1px solid var(--line-strong);background:#fff;border-radius:9px;font-size:16px;font-weight:800;text-align:center;padding:4px 2px;color:var(--green);outline:none}
+  .rate-box input:focus{border-color:var(--green-400);box-shadow:0 0 0 3px rgba(82,183,136,.18)}
+  .rate-free{display:block;width:100%;font-size:11.5px;color:var(--muted);margin-top:2px;text-align:right}
+
+  /* ── result ── */
+  .result-card{background:linear-gradient(180deg,#f2faf5 0%,#ffffff 78%);border:1px solid rgba(45,106,79,.16)}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:.02em;padding:6px 11px;border-radius:999px;line-height:1.35}
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+  .tone-green{background:var(--green-100);color:var(--green)}
+  .tone-amber{background:var(--amber-bg);color:var(--amber)}
+  .tone-red{background:var(--red-bg);color:var(--red)}
+  .tone-blue{background:var(--blue-bg);color:var(--blue)}
+  .tone-gray,.tone-neutral{background:var(--gray-bg);color:var(--gray)}
+  .result-hint{margin:9px 0 0;font-size:13px;line-height:1.65;color:var(--ink-2)}
+  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .result-box{border-radius:16px;padding:12px 12px 11px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:1px;min-width:0}
+  .result-box.refund{background:linear-gradient(160deg,#2d6a4f,#3d8b65);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(45,106,79,.25)}
+  .rb-label{font-size:11.5px;font-weight:700;letter-spacing:.04em;opacity:.88}
+  .rb-krw{font-size:clamp(19px,5.6vw,26px);font-weight:800;letter-spacing:.01em;line-height:1.25;white-space:nowrap}
+  .result-box.pay .rb-krw{font-size:clamp(17px,5vw,22px);color:var(--ink)}
+  .rb-jpy{font-size:12.5px;font-weight:700;opacity:.9}
+  .result-box.pay .rb-jpy{color:var(--muted)}
+  .rate-note{margin:12px 0 0;font-size:11.5px;color:var(--ink-2);font-weight:700}
+  .disclaimer{margin:5px 0 0;font-size:11px;line-height:1.6;color:var(--muted)}
+
+  /* ── limit bar ── */
+  .limit-bar{margin-top:12px}
+  .limit-track{position:relative;height:12px;border-radius:999px;background:#e8ece7;overflow:hidden}
+  .limit-used{position:absolute;left:0;top:0;bottom:0;background:var(--green-400);border-radius:999px 0 0 999px;transition:width .25s ease}
+  .limit-now{position:absolute;top:0;bottom:0;background:var(--green);transition:left .25s ease,width .25s ease}
+  .limit-track.is-over .limit-now{background:var(--red)}
+  .limit-legend{display:flex;gap:12px;margin-top:6px;font-size:10.5px;color:var(--muted);font-weight:600}
+  .limit-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;background:var(--green-400)}
+  .limit-legend .lg-now i{background:var(--green)}
+  .limit-legend .lg-over i{background:var(--red)}
+  .limit-scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:3px;font-weight:600}
+  .limit-info{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;font-weight:800;color:var(--ink-2);flex-wrap:wrap}
+  .limit-remain{color:var(--green)}
+  .limit-info.is-over .limit-remain{color:var(--red)}
+  .btn{appearance:none;font-weight:800;letter-spacing:.02em;cursor:pointer;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;font-size:14px;border:1px solid transparent;transition:transform .08s,background .15s,border-color .15s;white-space:nowrap}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--green);color:#fff;box-shadow:0 6px 16px rgba(45,106,79,.25)}
+  .btn-soft{background:var(--green-50);color:var(--green);border:1px solid rgba(45,106,79,.22)}
+  .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line-strong);font-weight:700}
+  .btn-block{width:100%;margin-top:14px}
+  .btn-sm{min-height:38px;font-size:12.5px;padding:0 13px;border-radius:12px}
+
+  /* ── rules mini list ── */
+  .rule-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px}
+  .rule-list li{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+  .rule-ico{flex:none;width:26px;height:26px;border-radius:9px;background:var(--green-50);color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:800;border:1px solid rgba(45,106,79,.16)}
+  .rule-list b{color:var(--ink)}
+
+  /* ── section titles ── */
+  .sec-head{margin:4px 2px 2px}
+  .sec-head h2{margin:0;font-size:21px;font-weight:800;letter-spacing:.02em;line-height:1.35}
+  .sec-head p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.65}
+  .eyebrow{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--green-400);margin-bottom:2px}
+
+  /* ── product list ── */
+  .filter-row{display:flex;gap:7px;overflow-x:auto;padding:10px 16px 12px;margin:8px -16px 4px;scrollbar-width:none;-ms-overflow-style:none;position:sticky;top:54px;z-index:30;background:linear-gradient(var(--bg) 82%,rgba(246,243,234,0))}
+  .p-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:640px){.p-grid{grid-template-columns:1fr 1fr}}
+  .p-card{background:var(--card);border-radius:var(--radius);padding:15px 14px 14px 18px;box-shadow:var(--shadow-sm);border:1px solid rgba(27,42,34,.06);position:relative;display:flex;flex-direction:column;gap:8px;--cat-color:#52b788;--cat-bg:#e2f2e9}
+  .p-card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--cat-color)}
+  .p-card[data-cat="toner"]{--cat-color:#4b93c9;--cat-bg:#e8f2fa}
+  .p-card[data-cat="serum"]{--cat-color:#2d6a4f;--cat-bg:#e2f2e9}
+  .p-card[data-cat="cream"]{--cat-color:#b47c12;--cat-bg:#fcf2dd}
+  .p-card[data-cat="mask"]{--cat-color:#b85e88;--cat-bg:#fbeaf2}
+  .p-card[data-cat="uv"]{--cat-color:#cf6d22;--cat-bg:#fdf0e2}
+  .p-card[data-cat="makeup"]{--cat-color:#7259bc;--cat-bg:#efeafb}
+  .p-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .p-cat{font-size:11px;font-weight:800;letter-spacing:.03em;padding:3px 9px;border-radius:999px;background:var(--cat-bg);color:var(--cat-color)}
+  .p-flag{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#fff4d8;color:#7f5300;border:1px solid #f0dba6}
+  .p-jp{margin:0;font-size:15.5px;line-height:1.45;font-weight:800;letter-spacing:.01em}
+  .p-kr-box{background:var(--green-50);border:1px dashed rgba(45,106,79,.32);border-radius:12px;padding:7px 11px 8px}
+  .p-kr-label{display:block;font-size:10px;font-weight:800;color:var(--green);letter-spacing:.06em;margin-bottom:1px}
+  .p-kr{margin:0;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.45;word-break:keep-all}
+  .p-reason{margin:0;font-size:12.5px;line-height:1.68;color:var(--ink-2)}
+  .p-tags{display:flex;flex-wrap:wrap;gap:5px}
+  .p-tags span{font-size:11px;font-weight:700;color:var(--green);background:var(--green-50);border:1px solid rgba(45,106,79,.15);padding:2px 8px;border-radius:999px}
+  .p-price{margin:0;font-size:11px;color:var(--muted)}
+  .p-price b{font-weight:700;color:var(--ink-2)}
+  .p-actions{display:flex;gap:8px;margin-top:2px}
+  .p-actions .btn{flex:1;min-height:42px;font-size:13px;padding:0 6px;border-radius:13px}
+  .btn-ko{background:#fff;border:1px solid var(--line-strong);color:var(--ink-2)}
+  .btn-add{background:var(--green);color:#fff;box-shadow:0 6px 14px rgba(45,106,79,.22)}
+  .btn-add.is-added{background:var(--green-100);color:var(--green);box-shadow:none}
+  .list-note{margin:14px 4px 0;font-size:11px;line-height:1.7;color:var(--muted)}
+
+  /* ── memo ── */
+  .memo-summary{background:linear-gradient(180deg,#edf8f1 0%,#ffffff 82%);border:1px solid rgba(45,106,79,.16);margin-top:0}
+  .ms-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .ms-label{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.05em}
+  .ms-total{display:flex;align-items:baseline;gap:8px;margin-top:4px;flex-wrap:wrap}
+  .ms-total strong{font-size:clamp(28px,8.6vw,36px);font-weight:800;letter-spacing:.01em;line-height:1.2}
+  .ms-total span{font-size:14px;font-weight:800;color:var(--muted)}
+  .ms-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .ms-grid>div{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:13px;padding:9px 11px;display:flex;flex-direction:column;gap:0;min-width:0}
+  .ms-grid span{font-size:11px;font-weight:700;color:var(--muted)}
+  .ms-grid strong{font-size:16.5px;font-weight:800;white-space:nowrap}
+  .ms-grid em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
+  .ms-grid .refund-c strong{color:var(--green)}
+  .ms-hint{margin:10px 0 0;font-size:12.5px;font-weight:800;color:var(--amber);background:var(--amber-bg);border-radius:11px;padding:8px 11px;line-height:1.55}
+  .ms-hint.is-ok{color:var(--green);background:var(--green-100)}
+  .ms-hint.is-neutral{color:var(--gray);background:var(--gray-bg)}
+  .ms-hint.is-red{color:var(--red);background:var(--red-bg)}
+  .ms-hint.is-blue{color:var(--blue);background:var(--blue-bg)}
+  .memo-item{list-style:none;display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:16px;padding:12px 8px 12px 12px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(23,40,31,.04)}
+  .memo-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .memo-check{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid var(--green-200);background:#fff;appearance:none;cursor:pointer;display:grid;place-items:center;margin-top:1px;padding:0;transition:background .15s,border-color .15s}
+  .memo-check::after{content:"";width:12px;height:7px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-2px);opacity:0}
+  .memo-item.is-checked .memo-check{background:var(--green);border-color:var(--green)}
+  .memo-item.is-checked .memo-check::after{opacity:1}
+  .memo-main{flex:1;min-width:0}
+  .memo-name{margin:0;font-size:14px;font-weight:800;line-height:1.45;letter-spacing:.01em}
+  .memo-kr{margin:2px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
+  .memo-item.is-checked .memo-name{text-decoration:line-through;color:var(--muted)}
+  .memo-item.is-checked .memo-kr{opacity:.55}
+  .memo-controls{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .stepper{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:11px;overflow:hidden;background:#fff;flex:none}
+  .stepper button{appearance:none;border:0;background:#fff;width:31px;height:36px;font-size:19px;font-weight:700;color:var(--ink-2);cursor:pointer;line-height:1;padding:0}
+  .stepper button:active{background:var(--green-50)}
+  .qty-val{min-width:24px;text-align:center;font-size:14px;font-weight:800}
+  .memo-price{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line-strong);border-radius:11px;padding:0 7px;background:#fff;height:38px;flex:none}
+  .memo-price span{font-size:13px;font-weight:800;color:var(--muted)}
+  .memo-price input{width:64px;border:0;outline:none;font-size:16px;font-weight:700;padding:0;background:transparent;text-align:right;color:var(--ink)}
+  .memo-price input::placeholder{color:#a9b7ae;font-weight:600;font-size:13px}
+  .memo-line{font-size:13px;font-weight:800;color:var(--ink-2);margin-left:auto;white-space:nowrap}
+  .memo-del{flex:none;appearance:none;border:0;background:transparent;color:var(--muted);font-size:21px;line-height:1;width:30px;height:30px;border-radius:9px;cursor:pointer;padding:0}
+  .memo-del:active{background:var(--gray-bg)}
+  .memo-add{margin-top:12px;display:flex;flex-direction:column;gap:8px;background:#fff;border:1.5px dashed var(--line-strong);border-radius:16px;padding:12px}
+  .memo-add input[type="text"]{width:100%;border:1px solid var(--line-strong);border-radius:12px;padding:10px 12px;font-size:16px;outline:none;background:#fff;color:var(--ink)}
+  .memo-add input:focus{border-color:var(--green-400);box-shadow:0 0 0 3px rgba(82,183,136,.18)}
+  .memo-add-row{display:flex;gap:8px}
+  .mini-money{flex:1;display:flex;align-items:center;gap:4px;border:1px solid var(--line-strong);border-radius:12px;padding:0 10px;font-weight:800;color:var(--muted);min-width:0}
+  .mini-money input{flex:1;min-width:0;border:0;outline:none;font-size:16px;font-weight:700;padding:9px 0;background:transparent;color:var(--ink)}
+  .mini-money input::placeholder{color:#a9b7ae;font-weight:600;font-size:13px}
+  .memo-add-row .btn{flex:none;padding:0 16px}
+  .memo-empty{text-align:center;padding:26px 12px 18px;color:var(--muted)}
+  .memo-empty .emo{font-size:34px;line-height:1;margin-bottom:6px}
+  .memo-empty p{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--ink-2)}
+  .memo-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .memo-count{font-size:12px;font-weight:700;color:var(--muted)}
+  .link-btn{appearance:none;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:6px 4px;min-height:34px}
+  .memo-note{margin:10px 2px 0;font-size:11px;line-height:1.65;color:var(--muted)}
+
+  /* ── guide ── */
+  .steps{margin:12px 0 0;padding:0;list-style:none}
+  .guide-step{display:flex;gap:12px;position:relative;padding-bottom:16px}
+  .guide-step:last-child{padding-bottom:0}
+  .guide-step::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:repeating-linear-gradient(var(--green-200) 0 4px,transparent 4px 8px)}
+  .guide-step:last-child::before{display:none}
+  .step-num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px;box-shadow:0 4px 10px rgba(45,106,79,.25)}
+  .step-body{min-width:0;flex:1}
+  .step-body h3{margin:3px 0 3px;font-size:15px;font-weight:800;line-height:1.4}
+  .step-cond{display:inline-block;font-size:11px;font-weight:800;color:var(--green);background:var(--green-50);border:1px solid rgba(45,106,79,.18);padding:2px 8px;border-radius:999px;margin-bottom:4px}
+  .step-body p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.68}
+  .step-memo{display:block;margin-top:4px;font-size:11.5px;color:var(--muted);font-weight:600}
+  .cond-list{margin:10px 0 0;padding:0;display:grid}
+  .cond-list>div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:12.5px;line-height:1.65}
+  .cond-list>div:last-child{border-bottom:0;padding-bottom:0}
+  .cond-list dt{font-weight:800;color:var(--green);font-size:12px}
+  .cond-list dd{margin:0;color:var(--ink-2)}
+  .tips{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+  .tips li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+  .tips .tick{flex:none;width:19px;height:19px;border-radius:7px;background:var(--green-100);color:var(--green);display:grid;place-items:center;font-size:11px;font-weight:800;margin-top:1px}
+  .ko-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .ko-card{appearance:none;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--shadow-sm);min-height:124px;transition:transform .08s}
+  .ko-card:active{transform:scale(.98)}
+  .ko-ja{font-size:11.5px;font-weight:800;color:var(--green);letter-spacing:.02em;line-height:1.4}
+  .ko-ko{font-size:17px;font-weight:800;line-height:1.35;color:var(--ink);word-break:keep-all}
+  .ko-kana{font-size:10.5px;color:var(--muted);line-height:1.4}
+  .ko-zoom{margin-top:auto;padding-top:4px;font-size:10.5px;font-weight:800;color:var(--green-400);letter-spacing:.03em;display:inline-flex;align-items:center;gap:3px}
+  .faq{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 13px;box-shadow:0 1px 4px rgba(23,40,31,.03)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;gap:9px;align-items:flex-start;padding:12px 0;font-size:13.5px;font-weight:800;line-height:1.5;color:var(--ink)}
+  .faq summary::-webkit-details-marker{display:none}
+  .q-mark{flex:none;width:20px;height:20px;border-radius:7px;background:var(--green);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+  .chev{margin-left:auto;flex:none;width:18px;height:18px;color:var(--muted);transition:transform .2s;margin-top:2px}
+  .faq details[open] .chev{transform:rotate(180deg)}
+  .faq-a{margin:0 0 13px;padding-left:29px;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+  .aff-list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+  .aff-card{position:relative;display:flex;gap:10px;align-items:center;background:#fff;border:1.5px dashed var(--line-strong);border-radius:16px;padding:13px 12px;flex-wrap:wrap}
+  .aff-card.is-live{border-style:solid;border-color:rgba(45,106,79,.25);box-shadow:var(--shadow-sm)}
+  .aff-tag{position:absolute;top:-8px;left:12px;font-size:9.5px;font-weight:800;letter-spacing:.08em;background:#e8ece7;color:var(--gray);padding:2px 7px;border-radius:6px}
+  .aff-card.is-live .aff-tag{background:var(--green);color:#fff}
+  .aff-icon{flex:none;width:42px;height:42px;border-radius:13px;background:var(--green-50);display:grid;place-items:center;font-size:20px;border:1px solid rgba(45,106,79,.1)}
+  .aff-body{flex:1;min-width:0}
+  .aff-partner{display:block;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.05em}
+  .aff-title{margin:1px 0 0;font-size:13.5px;font-weight:800;line-height:1.4}
+  .aff-desc{margin:2px 0 0;font-size:11.5px;color:var(--ink-2);line-height:1.5}
+  .aff-cta{flex:none;font-size:12px;font-weight:800;color:#fff !important;background:var(--green);border-radius:999px;padding:8px 13px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:36px}
+  .aff-status{position:absolute;top:-8px;right:12px;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--gray);background:#e8ece7;border-radius:6px;padding:2px 7px;white-space:nowrap;line-height:1.5}
+  .aff-card.is-live .aff-status{display:none}
+  .ads-note{margin:10px 2px 0;font-size:10.5px;line-height:1.6;color:var(--muted)}
+  .site-footer{margin:22px 2px 0;padding-top:14px;border-top:1px solid var(--line);font-size:10.5px;line-height:1.75;color:var(--muted)}
+  .site-footer strong{display:block;font-size:11.5px;color:var(--ink-2);margin-bottom:3px;letter-spacing:.03em}
+  .site-footer p{margin:0 0 5px}
+
+  /* ── bottom tab bar ── */
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar-in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:66px;padding:0 6px}
+  .tab{appearance:none;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.01em;position:relative;border-radius:14px;padding:4px 2px}
+  .tab-ico{display:grid;place-items:center;width:44px;height:27px;border-radius:999px;transition:background .18s}
+  .tab svg{width:22px;height:22px}
+  .tab[aria-selected="true"]{color:var(--green);font-weight:800}
+  .tab[aria-selected="true"] .tab-ico{background:var(--green-100)}
+  .tab-label{white-space:nowrap}
+  .tab-count{position:absolute;top:3px;left:calc(50% + 9px);min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#d9742f;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+
+  /* ── toast ── */
+  .toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:#1b2a22;color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.24);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70;max-width:calc(100vw - 40px);text-align:center;line-height:1.5}
+  .toast.is-show{opacity:1;transform:translate(-50%,0)}
+
+  /* ── modal (bottom sheet) ── */
+  .modal{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(13,24,18,.48);opacity:0;transition:opacity .2s}
+  .modal-sheet{position:relative;width:100%;max-width:640px;max-height:86vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:24px 24px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(26px);opacity:0;transition:transform .22s ease,opacity .22s;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+  .modal.is-open{pointer-events:auto}
+  .modal.is-open .modal-backdrop{opacity:1}
+  .modal.is-open .modal-sheet{transform:translateY(0);opacity:1}
+  .modal-grip{width:38px;height:4px;border-radius:999px;background:#d7ddd7;margin:0 auto 10px}
+  .modal-close{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:var(--gray-bg);color:var(--ink-2);font-size:20px;font-weight:700;cursor:pointer;display:grid;place-items:center;line-height:1;padding:0;z-index:2}
+  .ask-product-jp{margin:8px 38px 10px 0;font-size:11.5px;color:var(--muted);line-height:1.5;font-weight:700}
+  .ask-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+  .ask-item{background:var(--green-50);border:1px solid rgba(45,106,79,.15);border-radius:16px;padding:11px 14px 12px}
+  .ask-item.is-name{background:#fff7e3;border-color:#f0dcae}
+  .ask-ko{margin:0;font-size:25px;font-weight:800;line-height:1.38;word-break:keep-all;letter-spacing:.01em}
+  .ask-item.is-name .ask-ko{font-size:20px}
+  .ask-ja{margin:4px 0 0;font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.5}
+  .ask-kana{margin:2px 0 0;font-size:11px;color:var(--muted)}
+  .ask-note{margin:12px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
+  .show-big{text-align:center;padding:16px 2px 6px}
+  .sb-ja{margin:0;font-size:13px;font-weight:800;color:var(--green);letter-spacing:.04em}
+  .sb-ko{margin:12px 0 8px;font-size:38px;font-weight:800;line-height:1.32;word-break:keep-all}
+  .sb-kana{margin:0;font-size:14px;color:var(--muted);font-weight:700}
+  .sb-note{margin:16px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
+
+  @media (min-width:640px){
+    .wrap{padding-top:20px}
+    .hero{padding:28px 26px 22px}
+    .hero h1{font-size:36px}
+    .hero p{font-size:14px}
+    .card{padding:20px 20px}
+    .ko-grid{grid-template-columns:repeat(4,1fr)}
+  }
+  @media (max-width:359px){
+    .brand-sub{display:none}
+    .hero h1{font-size:25px}
+    .ms-total strong{font-size:27px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#calc" data-tab-link="calc" aria-label="オリーブヤング免税ガイド ホーム">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19c3-4 6-7 10-10"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">オリヤン免税ガイド</span>
+        <span class="brand-sub">韓国旅行のコスメ買い物に</span>
+      </span>
+    </a>
+    <span class="pill-year" aria-label="2026年版">2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ═══════════ 1. 免税計算機 ═══════════ -->
+  <section class="panel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc" tabindex="0">
+    <div class="hero">
+      <span class="hero-kicker">2026年改正・外国人観光客免税</span>
+      <h1>免税で、もっと<br>おトクに。</h1>
+      <p>オリーブヤングで買う前にチェック。お会計の金額を入れるだけで、即時還付の対象か、いくら戻るかをすぐ計算できます。</p>
+      <div class="hero-chips" aria-label="主なルールの目安">
+        <span>最低 ₩15,000〜</span>
+        <span>還付目安 約6〜7%</span>
+        <span>即時還付 累計₩5,000,000</span>
+      </div>
+    </div>
+
+    <section class="card" aria-labelledby="calc-card-title">
+      <div class="card-head">
+        <h2 class="card-title" id="calc-card-title"><span class="num">1</span>お会計金額を入力</h2>
+      </div>
+      <label class="field-label" for="amount-input">1回のレシートの金額（韓国ウォン・KRW）</label>
+      <div class="money-input">
+        <span class="won" aria-hidden="true">₩</span>
+        <input id="amount-input" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="0" value="30,000" aria-describedby="calc-badge calc-hint">
+      </div>
+      <div class="quick-row" id="quick-row" role="group" aria-label="金額のクイック入力">
+        <button type="button" class="chip" data-amount="15000">₩15,000</button>
+        <button type="button" class="chip" data-amount="30000">₩30,000</button>
+        <button type="button" class="chip" data-amount="50000">₩50,000</button>
+        <button type="button" class="chip" data-amount="100000">₩100,000</button>
+        <button type="button" class="chip" data-amount="200000">₩200,000</button>
+      </div>
+
+      <div class="rate-row">
+        <label for="rate-input" class="rl">為替レート</label>
+        <div class="rate-box">
+          <span>100 KRW =</span>
+          <input id="rate-input" type="number" inputmode="decimal" step="0.1" min="1" max="100" value="11" aria-label="100ウォンあたりの円レート">
+          <span>JPY</span>
+        </div>
+        <span class="rate-free">レートは自由に調整可（初期値 11.0）</span>
+      </div>
+    </section>
+
+    <section class="card result-card" aria-live="polite" aria-atomic="false">
+      <div class="card-head">
+        <span class="badge tone-green" id="calc-badge">即時還付 OK</span>
+      </div>
+      <p class="result-hint" id="calc-hint">レジでパスポート原本を見せると、支払い時に約6.7%がそのまま差し引かれます。</p>
+      <div class="result-grid">
+        <div class="result-box refund">
+          <span class="rb-label">推定還付額</span>
+          <strong class="rb-krw" id="refund-krw">₩2,000</strong>
+          <span class="rb-jpy" id="refund-jpy">≈ ¥220</span>
+        </div>
+        <div class="result-box pay">
+          <span class="rb-label">実質負担額</span>
+          <strong class="rb-krw" id="net-krw">₩28,000</strong>
+          <span class="rb-jpy" id="net-jpy">≈ ¥3,080</span>
+        </div>
+      </div>
+      <p class="rate-note" id="rate-note">還付率の目安 6.7%（還付運営会社の手数料控除後）</p>
+      <p class="disclaimer">※ 実際の還付額は還付運営会社（Global Tax Free 等）の料率表および店舗の基準により異なります。</p>
+    </section>
+
+    <section class="card" aria-labelledby="limit-title">
+      <h2 class="card-title" id="limit-title">累計の即時還付上限チェック</h2>
+      <p class="card-sub">即時還付は旅行中に累計 ₩5,000,000（購入金額ベース）まで使えます。</p>
+      <label class="field-label" for="cumulative-input">これまでに即時還付を受けた購入額の合計（KRW）</label>
+      <div class="money-input small">
+        <span class="won" aria-hidden="true">₩</span>
+        <input id="cumulative-input" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="0" value="0">
+      </div>
+      <div class="limit-bar">
+        <div class="limit-track" id="limit-track" role="progressbar" aria-label="累計即時還付の利用状況" aria-valuemin="0" aria-valuemax="5000000" aria-valuenow="30000">
+          <div class="limit-used" id="limit-used"></div>
+          <div class="limit-now" id="limit-now"></div>
+        </div>
+        <div class="limit-legend" aria-hidden="true">
+          <span><i></i>利用済み</span>
+          <span class="lg-now"><i></i>今回分</span>
+          <span class="lg-over"><i></i>上限オーバー</span>
+        </div>
+        <div class="limit-scale" aria-hidden="true"><span>₩0</span><span>₩5,000,000</span></div>
+      </div>
+      <div class="limit-info" id="limit-info">
+        <span id="limit-text">累計 ₩30,000 / ₩5,000,000</span>
+        <span class="limit-remain" id="limit-remain">残り ₩4,970,000</span>
+      </div>
+      <button type="button" class="btn btn-soft btn-block" id="add-to-cumulative">今回の金額を累計に追加</button>
+    </section>
+
+    <section class="card" aria-labelledby="rules-title">
+      <h2 class="card-title" id="rules-title">おさえておきたい3つのルール</h2>
+      <ul class="rule-list">
+        <li><span class="rule-ico" aria-hidden="true">1</span><span><b>1枚のレシートで ₩15,000以上。</b>レシートを分けたり、あとから足したりして合算することはできません。</span></li>
+        <li><span class="rule-ico" aria-hidden="true">2</span><span><b>₩15,000〜₩1,000,000未満なら即時還付。</b>レジでパスポート原本を見せると、その場で支払額から差し引かれます。</span></li>
+        <li><span class="rule-ico" aria-hidden="true">3</span><span><b>購入から3か月以内・未開封・未使用で持ち出すこと。</b>化粧品を開封すると還付が取り消される場合があります。</span></li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- ═══════════ 2. 人気リスト ═══════════ -->
+  <section class="panel" id="panel-list" role="tabpanel" aria-labelledby="tab-list" tabindex="0" hidden>
+    <div class="sec-head">
+      <span class="eyebrow">2026 OLIVE YOUNG PICKS</span>
+      <h2>人気リスト</h2>
+      <p>韓国のオリーブヤングで買いたい注目アイテム<span id="list-count">21</span>選。店員さんに見せる韓国語つきなので、売り場で探すのも安心。</p>
+    </div>
+    <div class="filter-row" id="filter-row" role="group" aria-label="カテゴリーで絞り込む"></div>
+    <div class="p-grid" id="product-grid"></div>
+    <p class="list-note">※ 2026年のオリーブヤングアワード・韓国コスメ人気ランキングをもとにした注目アイテムです。参考価格は店舗やセールによって変わるため、目安として表示しています。</p>
+  </section>
+
+  <!-- ═══════════ 3. 買い物メモ ═══════════ -->
+  <section class="panel" id="panel-memo" role="tabpanel" aria-labelledby="tab-memo" tabindex="0" hidden>
+    <div class="sec-head">
+      <span class="eyebrow">MY SHOPPING LIST</span>
+      <h2>買い物メモ</h2>
+      <p>欲しいものを入れておけば、合計と推定還付額を自動で計算。入力はこの端末に自動保存されます。</p>
+    </div>
+
+    <section class="card memo-summary" aria-label="買い物メモの合計">
+      <div class="ms-top">
+        <span class="ms-label">合計（目安）</span>
+        <span class="badge tone-neutral" id="memo-badge">商品を追加してください</span>
+      </div>
+      <div class="ms-total">
+        <strong id="memo-total-krw">₩0</strong>
+        <span id="memo-total-jpy">≈ ¥0</span>
+      </div>
+      <div class="ms-grid">
+        <div class="refund-c">
+          <span>推定還付額</span>
+          <strong id="memo-refund-krw">₩0</strong>
+          <em id="memo-refund-jpy">≈ ¥0</em>
+        </div>
+        <div>
+          <span>実質負担額</span>
+          <strong id="memo-net-krw">₩0</strong>
+          <em id="memo-net-jpy">≈ ¥0</em>
+        </div>
+      </div>
+      <p class="ms-hint is-neutral" id="memo-hint">気になる商品を追加すると、合計と還付の目安を計算します。</p>
+    </section>
+
+    <div class="memo-empty" id="memo-empty">
+      <div class="emo" aria-hidden="true">🧺</div>
+      <p>まだ商品がありません</p>
+      <button type="button" class="btn btn-primary" data-goto="list">人気リストを見る</button>
+    </div>
+
+    <ul class="memo-list" id="memo-list" aria-label="買い物リスト"></ul>
+
+    <form class="memo-add" id="memo-add-form" autocomplete="off">
+      <label class="field-label" for="custom-name" style="margin-top:0">自分で追加する</label>
+      <input id="custom-name" type="text" maxlength="60" placeholder="商品名（例：シートマスク、チーク）" aria-label="商品名">
+      <div class="memo-add-row">
+        <label class="mini-money"><span>₩</span><input id="custom-price" type="text" inputmode="numeric" maxlength="9" placeholder="価格（任意）" aria-label="価格（KRW）"></label>
+        <button type="submit" class="btn btn-primary">＋ 追加</button>
+      </div>
+    </form>
+
+    <div class="memo-foot">
+      <span class="memo-count" id="memo-count">0点</span>
+      <button type="button" class="link-btn" id="memo-reset" hidden>メモを空にする</button>
+    </div>
+    <p class="memo-note">※ 還付は1回のレシートごとに判定されます。合計が₩15,000を超えていても、レシートを分けると対象外になるので注意してください。</p>
+  </section>
+
+  <!-- ═══════════ 4. 韓国旅行ガイド ═══════════ -->
+  <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" tabindex="0" hidden>
+    <div class="sec-head">
+      <span class="eyebrow">KOREA TRAVEL GUIDE</span>
+      <h2>韓国旅行ガイド</h2>
+      <p>免税のやり方から支払いのコツ、店員さんに見せる韓国語フレーズまで。出発前にざっと確認しておくと安心です。</p>
+    </div>
+
+    <section class="card" aria-labelledby="steps-title">
+      <h2 class="card-title" id="steps-title">還付の3ステップ</h2>
+      <p class="card-sub">買い物の金額によって、受け取る場所が変わります。基本は①の即時還付がいちばんかんたんです。</p>
+      <ol class="steps">
+        <li class="guide-step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div class="step-body">
+            <h3>レジで即時還付</h3>
+            <span class="step-cond">1回 ₩15,000〜₩1,000,000未満</span>
+            <p>会計のときにパスポート原本を見せるだけ。その場で還付分が支払額から差し引かれます。</p>
+            <span class="step-memo">旅行中の累計 ₩5,000,000まで</span>
+          </div>
+        </li>
+        <li class="guide-step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div class="step-body">
+            <h3>市内の還付カウンター</h3>
+            <span class="step-cond">1回 ₩1,000,000〜₩6,000,000以下</span>
+            <p>明洞・弘大などにある「Tax Refund」カウンターへ。パスポート、レシート、購入品を持っていきます。</p>
+            <span class="step-memo">即時還付の累計上限を超えた分もこちら</span>
+          </div>
+        </li>
+        <li class="guide-step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div class="step-body">
+            <h3>空港で受け取る</h3>
+            <span class="step-cond">事後還付を空港で</span>
+            <p>チェックインの前に税関で購入品を確認してもらい、還付カウンターで受け取ります。購入品は未開封のまま、時間に余裕をもって。</p>
+            <span class="step-memo">免税品の確認には少し時間がかかります</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="cond-title">
+      <h2 class="card-title" id="cond-title">対象と条件まとめ（2026年）</h2>
+      <dl class="cond-list">
+        <div><dt>対象</dt><dd>韓国に6か月未満滞在の外国人観光客（非居住者）</dd></div>
+        <div><dt>最低購入額</dt><dd>1回のレシートで ₩15,000以上（レシートの合算は不可）</dd></div>
+        <div><dt>即時還付</dt><dd>1回 ₩15,000〜₩1,000,000未満／旅行中の累計 ₩5,000,000まで</dd></div>
+        <div><dt>事後還付<br>（市内・空港）</dt><dd>1回のレシートで ₩6,000,000以下</dd></div>
+        <div><dt>持ち出し</dt><dd>購入から3か月以内・未開封・未使用</dd></div>
+        <div><dt>必要なもの</dt><dd>パスポート原本・レシート（事後還付は購入品も）</dd></div>
+        <div><dt>還付額の目安</dt><dd>約6〜7%（還付運営会社の手数料控除後）</dd></div>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="tips-title">
+      <h2 class="card-title" id="tips-title">支払い・還付のコツ</h2>
+      <ul class="tips">
+        <li><span class="tick" aria-hidden="true">✓</span><span>パスポートは原本を持参（コピー・スマホの写真は不可）</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span>1回の会計を ₩15,000以上にまとめる</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span>会計の前に「Tax Free」と伝えてパスポートを提示</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span>化粧品は帰国まで開封しない</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span>レシートと還付書類は帰国まで保管しておく</span></li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="ko-title">
+      <h2 class="card-title" id="ko-title">店員さんに見せる韓国語カード</h2>
+      <p class="card-sub">タップすると大きな文字で表示。レジでそのまま画面を見せてOKです。</p>
+      <div class="ko-grid" id="ko-grid"></div>
+    </section>
+
+    <section class="card" aria-labelledby="faq-title">
+      <h2 class="card-title" id="faq-title">よくある質問（FAQ）</h2>
+      <div class="faq">
+        <details>
+          <summary><span class="q-mark" aria-hidden="true">Q</span><span>レシートを合算して₩15,000以上にできますか？</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p class="faq-a">できません。免税は1枚のレシートごとに判定され、別々のレシートを足して₩15,000にすることはできません。買い物は1回にまとめると安心です。</p>
+        </details>
+        <details>
+          <summary><span class="q-mark" aria-hidden="true">Q</span><span>商品を開封したら還付はどうなりますか？</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p class="faq-a">還付の条件は「購入から3か月以内に未開封・未使用で韓国から持ち出すこと」です。開封すると還付が取り消される場合があるので、使う分は帰国後に開けましょう。</p>
+        </details>
+        <details>
+          <summary><span class="q-mark" aria-hidden="true">Q</span><span>パスポートのコピーやスマホの写真でも大丈夫？</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p class="faq-a">原則としてパスポートの原本が必要です。会計の前にすぐ出せるよう準備しておくとスムーズです。</p>
+        </details>
+        <details>
+          <summary><span class="q-mark" aria-hidden="true">Q</span><span>オリーブヤング以外のお店（ダイソーなど）でも免税できますか？</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p class="faq-a">「Tax Free」の表示がある加盟店なら同じように利用できます。レジでパスポートを見せて確認しましょう。店舗やレジによって対応が異なることがあります。</p>
+        </details>
+        <details>
+          <summary><span class="q-mark" aria-hidden="true">Q</span><span>₩1,000,000以上買ったときは？</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p class="faq-a">即時還付は使えません。市内の還付カウンターか、出発空港の還付カウンターで事後還付を受けます（1回のレシートで₩6,000,000以下）。購入品は未開封のまま持ち歩き、必要に応じて税関で確認を受けましょう。</p>
+        </details>
+        <details>
+          <summary><span class="q-mark" aria-hidden="true">Q</span><span>セール品や1+1の商品も免税の対象ですか？</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p class="faq-a">対象です。割引後の実際の支払額が、1枚のレシートで₩15,000以上あれば利用できます。</p>
+        </details>
+        <details>
+          <summary><span class="q-mark" aria-hidden="true">Q</span><span>現金とカード、どちらで払うのがおすすめ？</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p class="faq-a">どちらでも使えます。即時還付はその場で支払額から差し引かれる仕組みです。カードならレシートと利用明細が残るので、あとで確認しやすいです。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="links-title">
+      <h2 class="card-title" id="links-title">旅行の準備に便利なリンク</h2>
+      <p class="card-sub">韓国旅行の前にチェックしておきたいサービスです。</p>
+
+      <div class="aff-list">
+
+        <!-- ▼ アフィリエイト枠① Klook（eSIM・空港鉄道 AREX）
+             差し替え：下の data-affiliate-url に自分のアフィリエイトURLを入れ、data-affiliate-enabled を "true" にするだけ。 -->
+        <article class="aff-card" data-affiliate-slot="klook-esim-arex"
+                 data-affiliate-enabled="false"
+                 data-affiliate-url=""
+                 data-affiliate-partner="Klook"
+                 data-affiliate-title="eSIM・空港鉄道（AREX）"
+                 data-affiliate-desc="日本で事前に予約できる通信プランと空港アクセス"
+                 data-affiliate-cta="Klookで見る">
+          <span class="aff-tag">PR</span>
+          <span class="aff-icon" aria-hidden="true">📶</span>
+          <div class="aff-body">
+            <span class="aff-partner">Klook</span>
+            <h3 class="aff-title">eSIM・空港鉄道（AREX）</h3>
+            <p class="aff-desc">日本で事前に予約できる通信プランと空港アクセス</p>
+          </div>
+          <a class="aff-cta" href="#" target="_blank" rel="sponsored nofollow noopener" hidden>Klookで見る</a>
+          <span class="aff-status">広告枠・準備中</span>
+        </article>
+
+        <!-- ▼ アフィリエイト枠② Agoda / Trip.com（ソウルのホテル）
+             差し替え：下の data-affiliate-url に自分のアフィリエイトURLを入れ、data-affiliate-enabled を "true" にするだけ。 -->
+        <article class="aff-card" data-affiliate-slot="agoda-trip-hotel"
+                 data-affiliate-enabled="false"
+                 data-affiliate-url=""
+                 data-affiliate-partner="Agoda / Trip.com"
+                 data-affiliate-title="ソウルのホテル"
+                 data-affiliate-desc="明洞・弘大など、買い物に便利なエリアの宿を比較"
+                 data-affiliate-cta="ホテルを探す">
+          <span class="aff-tag">PR</span>
+          <span class="aff-icon" aria-hidden="true">🏨</span>
+          <div class="aff-body">
+            <span class="aff-partner">Agoda / Trip.com</span>
+            <h3 class="aff-title">ソウルのホテル</h3>
+            <p class="aff-desc">明洞・弘大など、買い物に便利なエリアの宿を比較</p>
+          </div>
+          <a class="aff-cta" href="#" target="_blank" rel="sponsored nofollow noopener" hidden>ホテルを探す</a>
+          <span class="aff-status">広告枠・準備中</span>
+        </article>
+
+        <!-- ▼ アフィリエイト枠③ Qoo10 / 楽天（韓国コスメ比較）
+             差し替え：下の data-affiliate-url に自分のアフィリエイトURLを入れ、data-affiliate-enabled を "true" にするだけ。 -->
+        <article class="aff-card" data-affiliate-slot="qoo10-rakuten-cosme"
+                 data-affiliate-enabled="false"
+                 data-affiliate-url=""
+                 data-affiliate-partner="Qoo10 / 楽天"
+                 data-affiliate-title="韓国コスメを日本で買う"
+                 data-affiliate-desc="帰国後も買える定番アイテムを比較"
+                 data-affiliate-cta="コスメを探す">
+          <span class="aff-tag">PR</span>
+          <span class="aff-icon" aria-hidden="true">🛍️</span>
+          <div class="aff-body">
+            <span class="aff-partner">Qoo10 / 楽天</span>
+            <h3 class="aff-title">韓国コスメを日本で買う</h3>
+            <p class="aff-desc">帰国後も買える定番アイテムを比較</p>
+          </div>
+          <a class="aff-cta" href="#" target="_blank" rel="sponsored nofollow noopener" hidden>コスメを探す</a>
+          <span class="aff-status">広告枠・準備中</span>
+        </article>
+
+      </div>
+      <p class="ads-note">※ 本ページには、アフィリエイト広告（PR）を含む場合があります。</p>
+    </section>
+
+    <footer class="site-footer">
+      <strong>免責・出典について</strong>
+      <p>本ページの免税情報は、2026年1月2日施行の外国人観光客免税規定（大統領令 第35947号）および韓国観光公社 VisitKorea の掲載情報をもとにした参考情報です。還付額は還付運営会社（Global Tax Free 等）の料率表や店舗の基準により異なり、制度や店舗の運用は変更されることがあります。実際のご利用時は現地の案内をご確認ください。</p>
+      <p>価格は目安であり、店舗・セールによって変動します。</p>
+    </footer>
+  </section>
+
+</main>
+
+<nav class="tabbar" aria-label="メインメニュー">
+  <div class="tabbar-in" role="tablist" aria-label="ページ切り替え">
+    <button type="button" class="tab" role="tab" id="tab-calc" data-tab="calc" aria-controls="panel-calc" aria-selected="true" tabindex="0">
+      <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.8" width="14" height="18.4" rx="3"/><path d="M8.5 7h7"/><circle cx="8.7" cy="11.7" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="11.7" r=".9" fill="currentColor" stroke="none"/><circle cx="15.3" cy="11.7" r=".9" fill="currentColor" stroke="none"/><circle cx="8.7" cy="15.2" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="15.2" r=".9" fill="currentColor" stroke="none"/><circle cx="15.3" cy="15.2" r=".9" fill="currentColor" stroke="none"/><path d="M8.5 18.4h3.6"/></svg></span>
+      <span class="tab-label">免税計算機</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-list" data-tab="list" aria-controls="panel-list" aria-selected="false" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l1.1 11.2a1.5 1.5 0 0 1-1.5 1.8H5.9a1.5 1.5 0 0 1-1.5-1.8L5.5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg></span>
+      <span class="tab-label">人気リスト</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-memo" data-tab="memo" aria-controls="panel-memo" aria-selected="false" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M8.8 10.2l1.4 1.4 2.6-2.6"/><path d="M14.2 10.6h2"/><path d="M8.8 15.2l1.4 1.4 2.6-2.6"/><path d="M14.2 15.6h2"/></svg></span>
+      <span class="tab-label">買い物メモ</span>
+      <span class="tab-count" id="tab-count" hidden>0</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-guide" data-tab="guide" aria-controls="panel-guide" aria-selected="false" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1Z"/></svg></span>
+      <span class="tab-label">旅行ガイド</span>
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-sheet" id="modal-sheet" role="dialog" aria-modal="true" aria-label="韓国語フレーズ">
+    <div class="modal-grip" aria-hidden="true"></div>
+    <button type="button" class="modal-close" id="modal-close" data-modal-close aria-label="閉じる">×</button>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script id="app-script">
+(function (root, factory) {
+  'use strict';
+  var api = factory();
+  root.OliveTax = api;
+  if (typeof module === 'object' && module && module.exports) { module.exports = api; }
+  if (typeof document !== 'undefined' && document.getElementById) {
+    var start = function () { api.initApp(); };
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); }
+    else { start(); }
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  var root = typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this);
+
+  /* ══════════════ 免税ルール（2026年・外国人観光客免税規定） ══════════════
+     根拠：2026年1月2日施行 大統領令 第35947号 / VisitKorea
+     ・最低購入額：1回のレシート ₩15,000以上（合算不可）
+     ・即時還付：1回 ₩15,000〜₩1,000,000未満、旅行中累計 ₩5,000,000まで
+     ・事後（市内・空港）還付：1回 ₩6,000,000以下
+     ・還付額の目安：運営会社の手数料控除後 約6〜7% */
+  var RULES = Object.freeze({
+    MIN_PURCHASE: 15000,
+    IMMEDIATE_MAX_EXCLUSIVE: 1000000,
+    IMMEDIATE_CUMULATIVE_LIMIT: 5000000,
+    POST_MAX: 6000000,
+    RATE_STANDARD: 0.067,
+    RATE_HIGH: 0.07,
+    RATE_HIGH_FROM: 100000,
+    REFUND_STEP: 100,
+    DEFAULT_RATE_PER_100: 11,
+    RATE_MIN: 0.1,
+    RATE_MAX: 100,
+    STORAGE_KEY: 'oytg.v1'
+  });
+
+  var CATEGORIES = [
+    { key: 'all', label: 'すべて' },
+    { key: 'toner', label: 'トナー・ミスト' },
+    { key: 'serum', label: 'セラム' },
+    { key: 'cream', label: 'クリーム' },
+    { key: 'mask', label: 'マスク' },
+    { key: 'uv', label: 'UVケア' },
+    { key: 'makeup', label: 'メイク' }
+  ];
+
+  var CAT_LABEL = { toner: 'トナー・ミスト', serum: 'セラム', cream: 'クリーム', mask: 'マスク', uv: 'UVケア', makeup: 'メイク' };
+
+  /* ══════════════ 2026 オリーブヤング 人気アイテム（21品） ══════════════
+     価格は店舗・セールで変動するため、確認済み価格のみ実額を入れ、それ以外は
+     「目安（店舗・セールで変動）」として表示する。 */
+  var PRODUCTS = [
+    /* ─ トナー・ミスト ─ */
+    { id: 'dalba-spray', cat: 'toner', jp: "d'Alba ホワイトトリュフ ファーストスプレーセラム", kr: '달바 화이트 트러플 퍼스트 스프레이 세럼',
+      reason: '細かいミストの2層スプレーセラム。メイク前のツヤ肌づくりにも、乾燥が気になる時のうるおい補給にも使えます。', tags: ['乾燥', 'ツヤ', '時短'] },
+    { id: 'roundlab-dokdo', cat: 'toner', jp: 'ROUND LAB 1025 独島トナー', kr: '라운드랩 1025 독도 토너',
+      reason: '韓国で長く愛される低刺激の水分トナー。大容量で、コットンパックにもたっぷり使えます。', tags: ['敏感肌', 'うるおい', '大容量'] },
+    { id: 'bioheal-mist', cat: 'toner', jp: 'BIOHEAL BOH パンテセル リペアシカ クリームミスト', kr: '바이오힐보 판테셀 리페어시카 크림 미스트',
+      reason: 'クリームのようなしっとり感のミスト。乾燥や肌荒れが気になる日の保湿に。', tags: ['乾燥', '肌荒れ', '鎮静'] },
+
+    /* ─ セラム ─ */
+    { id: 'anua-pdrn', cat: 'serum', jp: 'Anua PDRN ヒアルロン酸カプセル100セラム', kr: '아누아 PDRN 히알루론산 캡슐 100 세럼', flag: '日・韓 売上1位',
+      reason: '日韓の売上ランキングで1位になったPDRNセラム。白いカプセルが目印です。', tags: ['乾燥', '弾力', '毛穴'] },
+    { id: 'torriden-serum', cat: 'serum', jp: 'Torriden ダイブイン 低分子ヒアルロン酸セラム', kr: '토리든 다이브인 저분자 히알루론산 세럼',
+      reason: 'ベタつきにくい低分子ヒアルロン酸の保湿セラム。韓国で定番のロングセラーです。', tags: ['乾燥', '敏感肌', '保湿'] },
+    { id: 'wellage-blue', cat: 'serum', jp: 'WELLAGE リアルヒアルロニック ブルー100アンプル', kr: '웰라쥬 리얼 히알루로닉 블루 100 앰플',
+      reason: '青いボトルが目印の高保湿アンプル。乾燥が気になる時の集中ケアに。', tags: ['乾燥', '集中保湿'] },
+    { id: 'medicube-pink', cat: 'serum', jp: 'MEDICUBE PDRN ピンクペプチドアンプル', kr: '메디큐브 PDRN 핑크 펩타이드 앰플',
+      reason: 'ピンクの容器が目印。毛穴とハリが気になる肌のエイジングケアに人気です。', tags: ['毛穴', 'ハリ', 'エイジング'] },
+    { id: 'celimax-retinal', cat: 'serum', jp: 'celimax レチナールショット タイトニングブースター', kr: '셀리맥스 레티날샷 타이트닝 부스터',
+      reason: 'レチナール配合のハリケアブースター。夜のスキンケアに取り入れるのがおすすめです。', tags: ['ハリ', '毛穴', '夜ケア'] },
+
+    /* ─ クリーム ─ */
+    { id: 'aestura-cream', cat: 'cream', jp: 'AESTURA アトバリア365クリーム', kr: '에스트라 아토베리어365 크림',
+      reason: '韓国で人気の低刺激バリアクリーム。乾燥やゆらぎが気になる肌に。', tags: ['敏感肌', '乾燥', 'バリア'] },
+    { id: 'snature-cream', cat: 'cream', jp: 'S.NATURE アクアスクワラン水分クリーム', kr: '에스네이처 아쿠아 스쿠알란 수분 크림',
+      reason: '軽いのにうるおいが続く水分クリーム。混合肌や朝のメイク前にも。', tags: ['混合肌', '水分', 'ベタつかない'] },
+    { id: 'dralthea-345', cat: 'cream', jp: 'Dr.Althea 345 リリーフクリーム', kr: '닥터알테아 345 릴리프 크림',
+      reason: 'ピンクのパッケージが目印の鎮静クリーム。赤みや肌荒れが気になる時に。', tags: ['赤み', '肌荒れ', '鎮静'] },
+
+    /* ─ マスク ─ */
+    { id: 'mediheal-mask', cat: 'mask', jp: 'MEDIHEAL マデカソサイド エッセンシャルマスク', kr: '메디힐 마데카소사이드 에센셜 마스크',
+      reason: '鎮静ケアに人気のデイリーマスク。旅行中の肌ケアやまとめ買いにも。', tags: ['肌荒れ', '赤み', 'デイリー'] },
+    { id: 'torriden-mask', cat: 'mask', jp: 'Torriden ダイブイン マスク', kr: '토리든 다이브인 마스크',
+      reason: 'ダイブインセラムと同じ保湿ラインのマスク。乾燥が気になる日の夜に。', tags: ['乾燥', '保湿', 'デイリー'] },
+
+    /* ─ UVケア ─ */
+    { id: 'roundlab-sun', cat: 'uv', jp: 'ROUND LAB 白樺水分サンクリーム', kr: '라운드랩 자작나무 수분 선크림',
+      reason: '白樺エキス配合のみずみずしいUVクリーム。重い日焼け止めが苦手な人に。', tags: ['乾燥', '敏感肌', 'UV'] },
+    { id: 'dalba-sun-purple', cat: 'uv', jp: "d'Alba ウォータフルトーンアップサンクリーム パープル", kr: '달바 워터풀 톤업 선크림 퍼플',
+      reason: '紫の補正効果でくすみをカバー。下地いらずでツヤ肌に仕上がります。', tags: ['くすみ', 'トーンアップ', 'UV'] },
+    { id: 'skin1004-sun', cat: 'uv', jp: 'SKIN1004 センテラ ヒアルーシカ ウォーターフィット サンセラム', kr: '스킨1004 센텔라 히알루시카 워터핏 선세럼',
+      reason: 'ツボクサエキス配合の水感UVセラム。さっぱりした使い心地が好きな人に。', tags: ['敏感肌', 'さっぱり', 'UV'] },
+
+    /* ─ メイク ─ */
+    { id: 'jsm-cushion', cat: 'makeup', jp: 'JUNG SAEM MOOL エッセンシャル スキンヌーダークッション', kr: '정샘물 에센셜 스킨 누더 쿠션',
+      reason: '韓国で人気の“素肌っぽいツヤ”のクッション。厚塗り感が出にくい仕上がりです。', tags: ['ツヤ', 'カバー', 'クッション'] },
+    { id: 'cosnori-brow', cat: 'makeup', jp: 'COSNORI イージー ブロウ ムード チェンジャー', kr: '코스노리 이지 브로우 무드 체인저',
+      reason: '眉毛の色をひと塗りで変えられる眉マスカラ。時短メイクに。', tags: ['眉マスカラ', '時短'] },
+    { id: 'fwee-gloss', cat: 'makeup', jp: 'fwee 3D ボリューミンググロス', kr: '퓌 3D 볼류밍 글로스',
+      reason: 'ぷっくりツヤ唇になれるプランプグロス。透明感のある唇に。', tags: ['ツヤ', 'プランプ', '唇'] },
+    { id: 'wakemake-palette', cat: 'makeup', jp: 'WAKEMAKE ソフトブラーリング アイパレット', kr: '웨이크메이크 소프트 블러링 아이 팔레트',
+      reason: 'ふんわりぼかせる多色アイパレット。日常にも韓国っぽい目元にも。', tags: ['アイシャドウ', '韓国風', 'ブラー'] },
+    { id: 'sonatural-fixer', cat: 'makeup', jp: 'SO.NATURAL オールデイタイト セッティングフィクサー', kr: '소내추럴 올 데이 타이트 세팅 픽서',
+      reason: 'メイクの仕上げにひと吹き。崩れ・テカリが気になる日に。', tags: ['メイク崩れ', 'テカリ', 'キープ'] }
+  ];
+
+  /* 商品カードの「韓国語で聞く」ポップアップ用フレーズ */
+  var ASK_PHRASES = [
+    { ko: '이거 어디에 있어요?', ja: 'これはどこにありますか？', kana: '読み：イゴ オディエ イッソヨ？' },
+    { ko: '기획 세트 있어요?', ja: '企画セット（ギフトセット）はありますか？', kana: '読み：キフェッ セトゥ イッソヨ？' },
+    { ko: '재고 있어요?', ja: '在庫はありますか？', kana: '読み：チェゴ イッソヨ？' }
+  ];
+
+  /* ガイドタブ：店員さんに見せる韓国語カード（4種） */
+  var FINGER_CARDS = [
+    { id: 'taxfree', ja: 'Tax Free できますか？', ko: '택스 리펀드 되나요?', kana: '読み：テクス リポンド デナヨ？' },
+    { id: 'oneplusone', ja: '1+1 ありますか？', ko: '1+1 행사 있나요?', kana: '読み：イル プラス イル ヘンサ インナヨ？' },
+    { id: 'bag', ja: '袋をください', ko: '봉투 하나 주세요', kana: '読み：ポントゥ ハナ ジュセヨ' },
+    { id: 'passport', ja: 'パスポートはこちらです', ko: '여권 여기 있어요', kana: '読み：ヨグォン ヨギ イッソヨ' }
+  ];
+
+  var STATUS_TEXT = {
+    empty: { tone: 'neutral', badge: '金額を入力してください', hint: '1回のお会計金額を入力すると、還付の目安と実質の負担額をすぐ計算できます。' },
+    'below-min': { tone: 'gray', badge: '₩15,000未満 — 免税対象外', hint: '' },
+    immediate: { tone: 'green', badge: '即時還付 OK', hint: '' },
+    'cumulative-over': { tone: 'amber', badge: '累計₩5,000,000超過 — 事後還付へ', hint: '即時還付は旅行中の累計購入額₩5,000,000まで。今回は市内カウンターまたは空港の事後還付を利用しましょう。' },
+    post: { tone: 'blue', badge: '₩1,000,000以上 — 事後還付', hint: '1回₩1,000,000以上は即時還付の対象外。市内の還付カウンターか、出発空港で受け取ります（1回₩6,000,000以下）。' },
+    'over-max': { tone: 'red', badge: '₩6,000,000超 — 還付できません', hint: '1回のレシートが₩6,000,000を超えると還付対象外です。会計を分けると、分けたレシートごとに判定されます。' }
+  };
+
+  /* ══════════════ 純粋な計算ロジック ══════════════ */
+
+  function comma(n) {
+    var v = Math.max(0, Math.floor(Number(n) || 0));
+    return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function formatKRW(n) { return '₩' + comma(n); }
+  function formatJPY(n) { return '¥' + comma(Math.round(Number(n) || 0)); }
+  function parseDigits(v) {
+    var s = String(v == null ? '' : v).replace(/[^\d]/g, '');
+    s = s.replace(/^0+(?=\d)/, '');
+    return s.slice(0, 10);
+  }
+  function toYen(krw, ratePer100) {
+    var r = Number(ratePer100);
+    if (!isFinite(r) || r <= 0) r = RULES.DEFAULT_RATE_PER_100;
+    return Math.round((Number(krw) || 0) * r / 100);
+  }
+  function ratePct(rate) { return String(Math.round(Number(rate) * 1000) / 10); }
+
+  function refundRateFor(amount) {
+    return amount >= RULES.RATE_HIGH_FROM ? RULES.RATE_HIGH : RULES.RATE_STANDARD;
+  }
+
+  function estimateRefund(amount) {
+    var a = Math.floor(Number(amount) || 0);
+    if (!isFinite(a) || a < RULES.MIN_PURCHASE) return 0;
+    var rate = refundRateFor(a);
+    return Math.floor((a * rate) / RULES.REFUND_STEP) * RULES.REFUND_STEP;
+  }
+
+  /**
+   * 1回のレシート金額から免税ステータスを判定する。
+   * @param {number} amountIn 今回の会計金額（KRW）
+   * @param {number} cumulativeIn これまでに即時還付を受けた累計購入額（KRW）
+   */
+  function evaluatePurchase(amountIn, cumulativeIn) {
+    var amount = Math.max(0, Math.floor(Number(amountIn) || 0));
+    var cumulative = Math.max(0, Math.floor(Number(cumulativeIn) || 0));
+    var cumulativeTotal = cumulative + amount;
+    var remaining = Math.max(0, RULES.IMMEDIATE_CUMULATIVE_LIMIT - cumulative);
+    var out = {
+      amount: amount,
+      cumulative: cumulative,
+      cumulativeTotal: cumulativeTotal,
+      remaining: remaining,
+      refund: 0,
+      rate: 0,
+      status: 'empty',
+      immediate: false,
+      post: false,
+      eligible: false,
+      shortage: 0,
+      cumulativeOver: false
+    };
+    if (amount <= 0) return out;
+
+    if (amount < RULES.MIN_PURCHASE) {
+      out.status = 'below-min';
+      out.shortage = RULES.MIN_PURCHASE - amount;
+      return out;
+    }
+
+    out.eligible = true;
+    out.rate = refundRateFor(amount);
+    out.refund = estimateRefund(amount);
+    out.cumulativeOver = cumulativeTotal > RULES.IMMEDIATE_CUMULATIVE_LIMIT;
+
+    if (amount < RULES.IMMEDIATE_MAX_EXCLUSIVE) {
+      if (out.cumulativeOver) { out.status = 'cumulative-over'; out.post = true; }
+      else { out.status = 'immediate'; out.immediate = true; }
+    } else if (amount <= RULES.POST_MAX) {
+      out.status = 'post'; out.post = true;
+    } else {
+      out.status = 'over-max'; out.eligible = false; out.post = false; out.refund = 0; out.rate = 0;
+    }
+    return out;
+  }
+
+  function statusText(ev) {
+    var t = STATUS_TEXT[ev.status] || STATUS_TEXT.empty;
+    var hint = t.hint;
+    if (ev.status === 'below-min') {
+      hint = 'あと' + formatKRW(ev.shortage) + 'で即時還付の対象。1回のレシートで₩15,000以上が必要です。';
+    } else if (ev.status === 'immediate') {
+      hint = 'レジでパスポート原本を見せると、支払い時に約' + ratePct(ev.rate) + '%がそのまま差し引かれます。';
+    }
+    return { tone: t.tone, badge: t.badge, hint: hint };
+  }
+
+  /** 買い物メモの合計一覧から合計金額・推定還付額を出す */
+  function cartTotals(items) {
+    var list = Array.isArray(items) ? items : [];
+    var total = 0, count = 0, checkedCount = 0, pricedCount = 0;
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i] || {};
+      var qty = Math.max(0, Math.floor(Number(it.qty) || 0));
+      var price = Math.max(0, Math.floor(Number(it.price) || 0));
+      total += qty * price;
+      count += qty;
+      if (it.checked) checkedCount += qty;
+      if (price > 0) pricedCount++;
+    }
+    var ev = evaluatePurchase(total, 0);
+    return {
+      total: total,
+      count: count,
+      checkedCount: checkedCount,
+      pricedCount: pricedCount,
+      refund: ev.refund,
+      rate: ev.rate,
+      status: ev.status,
+      shortage: Math.max(0, RULES.MIN_PURCHASE - total)
+    };
+  }
+
+  /** 同じ商品なら数量を増やし、なければ末尾に追加した新しい配列を返す */
+  function addOrIncrement(cart, entry) {
+    var next = (Array.isArray(cart) ? cart : []).map(function (x) { return shallowCopy(x); });
+    var addQty = Math.max(1, Math.floor(Number(entry && entry.qty) || 1));
+    for (var i = 0; i < next.length; i++) {
+      if (next[i].id === entry.id) {
+        next[i].qty = Math.max(1, Math.floor(Number(next[i].qty) || 1)) + addQty;
+        return next;
+      }
+    }
+    next.push(shallowCopy({
+      id: String(entry.id),
+      jp: String(entry.jp || ''),
+      kr: String(entry.kr || ''),
+      qty: addQty,
+      price: Math.max(0, Math.floor(Number(entry.price) || 0)),
+      checked: !!entry.checked,
+      custom: !!entry.custom
+    }));
+    return next;
+  }
+
+  function shallowCopy(o) {
+    var c = {};
+    if (o && typeof o === 'object') { for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) c[k] = o[k]; } }
+    return c;
+  }
+
+  /** localStorage から読み込んだ値を安全な形に整える */
+  function normalizeCart(raw) {
+    if (!Array.isArray(raw)) return [];
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var r = raw[i];
+      if (!r || typeof r !== 'object') continue;
+      var id = String(r.id == null ? '' : r.id).slice(0, 80);
+      var jp = String(r.jp == null ? '' : r.jp).slice(0, 120);
+      if (!id || !jp) continue;
+      out.push({
+        id: id,
+        jp: jp,
+        kr: String(r.kr == null ? '' : r.kr).slice(0, 120),
+        qty: Math.min(99, Math.max(1, Math.floor(Number(r.qty) || 1))),
+        price: Math.min(100000000, Math.max(0, Math.floor(Number(r.price) || 0))),
+        checked: !!r.checked,
+        custom: !!r.custom
+      });
+    }
+    return out;
+  }
+
+  function findProduct(id) {
+    for (var i = 0; i < PRODUCTS.length; i++) { if (PRODUCTS[i].id === id) return PRODUCTS[i]; }
+    return null;
+  }
+  function findIndexById(list, id) {
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) return i; }
+    return -1;
+  }
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      if (c === '&') return '&amp;';
+      if (c === '<') return '&lt;';
+      if (c === '>') return '&gt;';
+      if (c === '"') return '&quot;';
+      return '&#39;';
+    });
+  }
+
+  var ICON_CHAT = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4.5 20l1.4-4.2A7.5 7.5 0 1 1 20 12Z"/></svg>';
+  var ICON_ZOOM = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></svg>';
+
+  var api = {
+    RULES: RULES,
+    CATEGORIES: CATEGORIES,
+    CAT_LABEL: CAT_LABEL,
+    PRODUCTS: PRODUCTS,
+    ASK_PHRASES: ASK_PHRASES,
+    FINGER_CARDS: FINGER_CARDS,
+    STATUS_TEXT: STATUS_TEXT,
+    comma: comma,
+    formatKRW: formatKRW,
+    formatJPY: formatJPY,
+    parseDigits: parseDigits,
+    toYen: toYen,
+    ratePct: ratePct,
+    refundRateFor: refundRateFor,
+    estimateRefund: estimateRefund,
+    evaluatePurchase: evaluatePurchase,
+    statusText: statusText,
+    cartTotals: cartTotals,
+    addOrIncrement: addOrIncrement,
+    normalizeCart: normalizeCart,
+    findProduct: findProduct,
+    escapeHtml: escapeHtml,
+    initApp: initApp
+  };
+
+  /* ══════════════ 画面（DOM） ══════════════ */
+
+  function initApp() {
+    if (typeof document === 'undefined') return;
+    var $ = function (id) { return document.getElementById(id); };
+
+    var els = {
+      tabs: Array.prototype.slice.call(document.querySelectorAll('.tab[data-tab]')),
+      panels: Array.prototype.slice.call(document.querySelectorAll('.panel')),
+      tabCount: $('tab-count'),
+      amount: $('amount-input'),
+      quickRow: $('quick-row'),
+      rate: $('rate-input'),
+      calcBadge: $('calc-badge'),
+      calcHint: $('calc-hint'),
+      refundKrw: $('refund-krw'),
+      refundJpy: $('refund-jpy'),
+      netKrw: $('net-krw'),
+      netJpy: $('net-jpy'),
+      rateNote: $('rate-note'),
+      cumulative: $('cumulative-input'),
+      limitTrack: $('limit-track'),
+      limitUsed: $('limit-used'),
+      limitNow: $('limit-now'),
+      limitInfo: $('limit-info'),
+      limitText: $('limit-text'),
+      limitRemain: $('limit-remain'),
+      addCumulative: $('add-to-cumulative'),
+      filterRow: $('filter-row'),
+      productGrid: $('product-grid'),
+      listCount: $('list-count'),
+      memoBadge: $('memo-badge'),
+      memoTotalKrw: $('memo-total-krw'),
+      memoTotalJpy: $('memo-total-jpy'),
+      memoRefundKrw: $('memo-refund-krw'),
+      memoRefundJpy: $('memo-refund-jpy'),
+      memoNetKrw: $('memo-net-krw'),
+      memoNetJpy: $('memo-net-jpy'),
+      memoHint: $('memo-hint'),
+      memoList: $('memo-list'),
+      memoEmpty: $('memo-empty'),
+      memoCount: $('memo-count'),
+      memoReset: $('memo-reset'),
+      memoAddForm: $('memo-add-form'),
+      customName: $('custom-name'),
+      customPrice: $('custom-price'),
+      koGrid: $('ko-grid'),
+      modal: $('modal'),
+      modalBody: $('modal-body'),
+      modalClose: $('modal-close'),
+      toast: $('toast')
+    };
+
+    var state = { tab: 'calc', amount: 30000, rate: RULES.DEFAULT_RATE_PER_100, cumulative: 0, cart: [], filter: 'all', lastFocus: null };
+    var toastTimer = null;
+
+    /* ── storage ── */
+    function storageGet(key) {
+      try { return root.localStorage ? root.localStorage.getItem(key) : null; } catch (e) { return null; }
+    }
+    function storageSet(key, val) {
+      try { if (root.localStorage) root.localStorage.setItem(key, val); } catch (e) {}
+    }
+    function loadState() {
+      var raw = storageGet(RULES.STORAGE_KEY);
+      if (!raw) return;
+      try {
+        var saved = JSON.parse(raw);
+        if (!saved || typeof saved !== 'object') return;
+        if (isFinite(saved.rate) && saved.rate > 0) state.rate = Math.min(RULES.RATE_MAX, Math.max(RULES.RATE_MIN, Number(saved.rate)));
+        if (isFinite(saved.cumulative) && saved.cumulative >= 0) state.cumulative = Math.floor(Number(saved.cumulative));
+        if (isFinite(saved.amount) && saved.amount >= 0) state.amount = Math.floor(Number(saved.amount));
+        if (Array.isArray(saved.cart)) state.cart = normalizeCart(saved.cart);
+      } catch (e) {}
+    }
+    function saveState() {
+      storageSet(RULES.STORAGE_KEY, JSON.stringify({ rate: state.rate, cumulative: state.cumulative, amount: state.amount, cart: state.cart }));
+    }
+
+    /* ── toast ── */
+    function toast(msg) {
+      if (!els.toast) return;
+      els.toast.textContent = msg;
+      els.toast.classList.add('is-show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { els.toast.classList.remove('is-show'); }, 2300);
+    }
+
+    /* ── tabs ── */
+    function setTab(tab, silent) {
+      var ok = false;
+      for (var i = 0; i < els.tabs.length; i++) { if (els.tabs[i].getAttribute('data-tab') === tab) ok = true; }
+      if (!ok) tab = 'calc';
+      state.tab = tab;
+      for (i = 0; i < els.tabs.length; i++) {
+        var t = els.tabs[i], on = t.getAttribute('data-tab') === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.setAttribute('tabindex', on ? '0' : '-1');
+      }
+      for (i = 0; i < els.panels.length; i++) {
+        var p = els.panels[i];
+        if (p.id === 'panel-' + tab) p.removeAttribute('hidden'); else p.setAttribute('hidden', '');
+      }
+      if (!silent) {
+        try { if (root.history && root.history.replaceState) root.history.replaceState(null, '', '#' + tab); } catch (e) { try { root.location.hash = tab; } catch (e2) {} }
+        if (root.scrollTo) root.scrollTo(0, 0);
+      }
+    }
+
+    /* ── calculator ── */
+    function renderCalc() {
+      var ev = evaluatePurchase(state.amount, state.cumulative);
+      var txt = statusText(ev);
+      var refundYen = toYen(ev.refund, state.rate);
+      var net = Math.max(0, ev.amount - ev.refund);
+
+      els.calcBadge.className = 'badge tone-' + txt.tone;
+      els.calcBadge.textContent = txt.badge;
+      els.calcHint.textContent = txt.hint;
+      els.refundKrw.textContent = formatKRW(ev.refund);
+      els.refundJpy.textContent = '≈ ' + formatJPY(refundYen);
+      els.netKrw.textContent = formatKRW(net);
+      els.netJpy.textContent = '≈ ' + formatJPY(toYen(net, state.rate));
+      els.rateNote.textContent = ev.eligible
+        ? '還付率の目安 ' + ratePct(ev.rate) + '%（還付運営会社の手数料控除後）'
+        : '還付率の目安：対象額で6.7%、₩100,000以上で7%';
+
+      // quick chips active
+      var chips = els.quickRow.querySelectorAll('[data-amount]');
+      for (var i = 0; i < chips.length; i++) {
+        var on = parseInt(chips[i].getAttribute('data-amount'), 10) === state.amount;
+        chips[i].classList.toggle('is-active', on);
+        chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+
+      // cumulative limit bar
+      var limit = RULES.IMMEDIATE_CUMULATIVE_LIMIT;
+      var counts = ev.immediate || ev.status === 'cumulative-over';
+      var usedPct = Math.min(100, (state.cumulative / limit) * 100);
+      var proj = state.cumulative + (counts ? state.amount : 0);
+      var projPct = Math.min(100, (proj / limit) * 100);
+      var nowPct = Math.max(0, projPct - usedPct);
+      els.limitUsed.style.width = usedPct + '%';
+      if (nowPct > 0) {
+        els.limitNow.style.left = usedPct + '%';
+        els.limitNow.style.width = nowPct + '%';
+        els.limitNow.style.display = 'block';
+      } else {
+        els.limitNow.style.display = 'none';
+      }
+      els.limitTrack.classList.toggle('is-over', proj > limit);
+      els.limitTrack.setAttribute('aria-valuenow', String(Math.min(proj, limit)));
+      els.limitInfo.classList.toggle('is-over', proj > limit);
+      els.limitText.textContent = '累計 ' + formatKRW(proj) + ' / ₩5,000,000';
+      if (proj <= limit) {
+        els.limitRemain.textContent = '残り ' + formatKRW(limit - proj);
+      } else {
+        els.limitRemain.textContent = formatKRW(proj - limit) + ' オーバー';
+      }
+    }
+
+    function onAmountInput() {
+      var digits = parseDigits(els.amount.value);
+      state.amount = digits ? parseInt(digits, 10) : 0;
+      var formatted = digits ? comma(state.amount) : '';
+      if (els.amount.value !== formatted) els.amount.value = formatted;
+      renderCalc();
+      saveState();
+    }
+    function onCumulativeInput() {
+      var digits = parseDigits(els.cumulative.value);
+      state.cumulative = digits ? parseInt(digits, 10) : 0;
+      var formatted = digits ? comma(state.cumulative) : '';
+      if (els.cumulative.value !== formatted) els.cumulative.value = formatted;
+      renderCalc();
+      saveState();
+    }
+    function onRateInput() {
+      var v = parseFloat(els.rate.value);
+      if (isFinite(v) && v > 0) {
+        state.rate = Math.min(RULES.RATE_MAX, Math.max(RULES.RATE_MIN, v));
+        renderCalc();
+        renderMemoSummary();
+        saveState();
+      }
+    }
+
+    /* ── product list ── */
+    function renderFilters() {
+      var html = '';
+      for (var i = 0; i < CATEGORIES.length; i++) {
+        var c = CATEGORIES[i], on = state.filter === c.key;
+        html += '<button type="button" class="chip' + (on ? ' is-active' : '') + '" data-filter="' + c.key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + escapeHtml(c.label) + '</button>';
+      }
+      els.filterRow.innerHTML = html;
+    }
+
+    function findCartItem(id) {
+      var idx = findIndexById(state.cart, id);
+      return idx >= 0 ? state.cart[idx] : null;
+    }
+
+    function productCardHtml(p) {
+      var inCart = !!findCartItem(p.id);
+      var tags = '';
+      for (var i = 0; i < p.tags.length; i++) { tags += '<span>#' + escapeHtml(p.tags[i]) + '</span>'; }
+      return '<article class="p-card" data-cat="' + p.cat + '" data-id="' + p.id + '">' +
+        '<div class="p-head"><span class="p-cat">' + escapeHtml(CAT_LABEL[p.cat]) + '</span>' +
+        (p.flag ? '<span class="p-flag">' + escapeHtml(p.flag) + '</span>' : '') + '</div>' +
+        '<h3 class="p-jp">' + escapeHtml(p.jp) + '</h3>' +
+        '<div class="p-kr-box"><span class="p-kr-label">店員さんに見せる韓国語</span><p class="p-kr" lang="ko">' + escapeHtml(p.kr) + '</p></div>' +
+        '<p class="p-reason">' + escapeHtml(p.reason) + '</p>' +
+        '<div class="p-tags">' + tags + '</div>' +
+        '<p class="p-price">参考価格：<b>目安（店舗・セールで変動）</b></p>' +
+        '<div class="p-actions">' +
+          '<button type="button" class="btn btn-ko" data-ask="' + p.id + '">' + ICON_CHAT + '韓国語で聞く</button>' +
+          '<button type="button" class="btn btn-add' + (inCart ? ' is-added' : '') + '" data-add="' + p.id + '" title="もう一度押すと数量が1つ増えます">' + (inCart ? '✓ 追加済み（+1）' : '＋ リストに追加') + '</button>' +
+        '</div>' +
+      '</article>';
+    }
+
+    function renderProductList() {
+      var html = '';
+      for (var i = 0; i < PRODUCTS.length; i++) {
+        if (state.filter !== 'all' && PRODUCTS[i].cat !== state.filter) continue;
+        html += productCardHtml(PRODUCTS[i]);
+      }
+      els.productGrid.innerHTML = html;
+      if (els.listCount) els.listCount.textContent = String(PRODUCTS.length);
+    }
+
+    function updateProductButtons() {
+      var btns = els.productGrid.querySelectorAll('[data-add]');
+      for (var i = 0; i < btns.length; i++) {
+        var id = btns[i].getAttribute('data-add');
+        var inCart = !!findCartItem(id);
+        btns[i].classList.toggle('is-added', inCart);
+        btns[i].textContent = inCart ? '✓ 追加済み（+1）' : '＋ リストに追加';
+      }
+    }
+
+    function addProduct(id) {
+      var p = findProduct(id);
+      if (!p) return;
+      var existing = findCartItem(p.id);
+      state.cart = addOrIncrement(state.cart, { id: p.id, jp: p.jp, kr: p.kr, qty: 1, price: 0 });
+      saveState();
+      updateProductButtons();
+      renderMemo();
+      if (existing) toast('「' + p.jp + '」を1つ追加しました（計' + findCartItem(p.id).qty + '点）');
+      else toast('「' + p.jp + '」を買い物メモに追加しました');
+    }
+
+    /* ── memo ── */
+    function memoSummaryState(t) {
+      if (t.total <= 0) {
+        if (t.count > 0) {
+          return { tone: 'neutral', badge: '価格を入力してください', hint: '商品は入っています。単価を入れると合計と還付の目安を計算します。', cls: 'is-neutral' };
+        }
+        return { tone: 'neutral', badge: '商品を追加してください', hint: '気になる商品を追加すると、合計と還付の目安を計算します。', cls: 'is-neutral' };
+      }
+      if (t.total < RULES.MIN_PURCHASE) {
+        return { tone: 'gray', badge: '₩15,000未満 — 免税対象外', hint: 'あと ' + formatKRW(t.shortage) + ' で免税対象！（₩15,000以上で即時還付）', cls: '' };
+      }
+      if (t.total < RULES.IMMEDIATE_MAX_EXCLUSIVE) {
+        return { tone: 'green', badge: '即時還付 OK', hint: '1回のレシートで₩15,000以上。レジでパスポート原本を見せましょう。', cls: 'is-ok' };
+      }
+      if (t.total <= RULES.POST_MAX) {
+        return { tone: 'blue', badge: '₩1,000,000以上 — 事後還付', hint: '市内の還付カウンターか、出発空港で受け取ります（1回₩6,000,000以下）。', cls: 'is-blue' };
+      }
+      return { tone: 'red', badge: '₩6,000,000超 — 還付できません', hint: '会計を分けると、分けたレシートごとに判定されます。', cls: 'is-red' };
+    }
+
+    function renderMemoSummary() {
+      var t = cartTotals(state.cart);
+      var s = memoSummaryState(t);
+      var refundYen = toYen(t.refund, state.rate);
+      var net = Math.max(0, t.total - t.refund);
+
+      els.memoTotalKrw.textContent = formatKRW(t.total);
+      els.memoTotalJpy.textContent = '≈ ' + formatJPY(toYen(t.total, state.rate));
+      els.memoRefundKrw.textContent = formatKRW(t.refund);
+      els.memoRefundJpy.textContent = '≈ ' + formatJPY(refundYen);
+      els.memoNetKrw.textContent = formatKRW(net);
+      els.memoNetJpy.textContent = '≈ ' + formatJPY(toYen(net, state.rate));
+      els.memoBadge.className = 'badge tone-' + s.tone;
+      els.memoBadge.textContent = s.badge;
+      els.memoHint.textContent = s.hint;
+      els.memoHint.className = 'ms-hint ' + s.cls;
+      els.memoCount.textContent = t.count + '点' + (state.cart.length ? '・' + state.cart.length + '種類' : '');
+      if (els.tabCount) {
+        els.tabCount.textContent = t.count > 99 ? '99+' : String(t.count);
+        if (t.count > 0) els.tabCount.removeAttribute('hidden'); else els.tabCount.setAttribute('hidden', '');
+      }
+    }
+
+    function memoItemHtml(it) {
+      var qty = Math.max(1, Math.floor(Number(it.qty) || 1));
+      var price = Math.max(0, Math.floor(Number(it.price) || 0));
+      var line = qty * price;
+      return '<li class="memo-item' + (it.checked ? ' is-checked' : '') + '" data-id="' + escapeHtml(it.id) + '">' +
+        '<button type="button" class="memo-check" role="checkbox" aria-checked="' + (it.checked ? 'true' : 'false') + '" aria-label="購入済みにする: ' + escapeHtml(it.jp) + '" data-act="check"></button>' +
+        '<div class="memo-main">' +
+          '<p class="memo-name">' + escapeHtml(it.jp) + '</p>' +
+          (it.kr ? '<p class="memo-kr" lang="ko">' + escapeHtml(it.kr) + '</p>' : '') +
+          '<div class="memo-controls">' +
+            '<div class="stepper">' +
+              '<button type="button" data-act="dec" aria-label="数量を減らす">−</button>' +
+              '<span class="qty-val">' + qty + '</span>' +
+              '<button type="button" data-act="inc" aria-label="数量を増やす">＋</button>' +
+            '</div>' +
+            '<label class="memo-price"><span aria-hidden="true">₩</span><input class="price-input" data-act="price" type="text" inputmode="numeric" autocomplete="off" placeholder="価格" value="' + (price ? comma(price) : '') + '" aria-label="単価（KRW）: ' + escapeHtml(it.jp) + '"></label>' +
+            '<span class="memo-line" data-line>' + (price ? formatKRW(line) : '—') + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" class="memo-del" data-act="del" aria-label="削除">×</button>' +
+      '</li>';
+    }
+
+    function renderMemo() {
+      renderMemoSummary();
+      if (!state.cart.length) {
+        els.memoList.innerHTML = '';
+        els.memoEmpty.removeAttribute('hidden');
+        els.memoReset.setAttribute('hidden', '');
+        return;
+      }
+      els.memoEmpty.setAttribute('hidden', '');
+      els.memoReset.removeAttribute('hidden');
+      var html = '';
+      for (var i = 0; i < state.cart.length; i++) html += memoItemHtml(state.cart[i]);
+      els.memoList.innerHTML = html;
+    }
+
+    /* ── modal ── */
+    function openModal(html) {
+      els.modalBody.innerHTML = html;
+      state.lastFocus = document.activeElement;
+      els.modal.classList.add('is-open');
+      els.modal.setAttribute('aria-hidden', 'false');
+      try { document.body.style.overflow = 'hidden'; } catch (e) {}
+      if (els.modalClose && els.modalClose.focus) els.modalClose.focus();
+    }
+    function closeModal() {
+      if (!els.modal.classList.contains('is-open')) return;
+      els.modal.classList.remove('is-open');
+      els.modal.setAttribute('aria-hidden', 'true');
+      try { document.body.style.overflow = ''; } catch (e) {}
+      if (state.lastFocus && state.lastFocus.focus) { try { state.lastFocus.focus(); } catch (e2) {} }
+    }
+
+    function openAskModal(productId) {
+      var p = findProduct(productId);
+      if (!p) return;
+      var html = '<p class="ask-product-jp">' + escapeHtml(p.jp) + '</p>' +
+        '<ul class="ask-list">' +
+          '<li class="ask-item is-name"><p class="ask-ko" lang="ko">' + escapeHtml(p.kr) + '</p><p class="ask-ja">この商品はありますか？（商品名を見せながら）</p></li>';
+      for (var i = 0; i < ASK_PHRASES.length; i++) {
+        var ph = ASK_PHRASES[i];
+        html += '<li class="ask-item"><p class="ask-ko" lang="ko">' + escapeHtml(ph.ko) + '</p><p class="ask-ja">' + escapeHtml(ph.ja) + '</p><p class="ask-kana">' + escapeHtml(ph.kana) + '</p></li>';
+      }
+      html += '</ul><p class="ask-note">この画面をそのまま店員さんに見せてOKです。指で指しながら読んでも通じます。</p>';
+      openModal(html);
+    }
+
+    function openBigModal(card) {
+      var html = '<div class="show-big">' +
+        '<p class="sb-ja">' + escapeHtml(card.ja) + '</p>' +
+        '<p class="sb-ko" lang="ko">' + escapeHtml(card.ko) + '</p>' +
+        '<p class="sb-kana">' + escapeHtml(card.kana) + '</p>' +
+        '<p class="sb-note">この画面を店員さんに見せながら指で指してください。</p>' +
+      '</div>';
+      openModal(html);
+    }
+
+    /* ── guide: 韓国語カード ── */
+    function renderKoCards() {
+      var html = '';
+      for (var i = 0; i < FINGER_CARDS.length; i++) {
+        var c = FINGER_CARDS[i];
+        html += '<button type="button" class="ko-card" data-finger="' + c.id + '">' +
+          '<span class="ko-ja">' + escapeHtml(c.ja) + '</span>' +
+          '<span class="ko-ko" lang="ko">' + escapeHtml(c.ko) + '</span>' +
+          '<span class="ko-kana">' + escapeHtml(c.kana) + '</span>' +
+          '<span class="ko-zoom">' + ICON_ZOOM + '大きく見せる</span>' +
+        '</button>';
+      }
+      els.koGrid.innerHTML = html;
+    }
+
+    /* ── アフィリエイト枠（data-affiliate-* を読み取って有効化） ── */
+    function initAffiliateSlots() {
+      var slots = document.querySelectorAll('[data-affiliate-slot]');
+      for (var i = 0; i < slots.length; i++) {
+        var el = slots[i];
+        var enabled = el.getAttribute('data-affiliate-enabled') === 'true';
+        var url = String(el.getAttribute('data-affiliate-url') || '').trim();
+        var live = enabled && /^https?:\/\//i.test(url);
+        var cta = el.querySelector('.aff-cta');
+        var partner = el.querySelector('.aff-partner');
+        var title = el.querySelector('.aff-title');
+        var desc = el.querySelector('.aff-desc');
+        if (partner && el.getAttribute('data-affiliate-partner')) partner.textContent = el.getAttribute('data-affiliate-partner');
+        if (title && el.getAttribute('data-affiliate-title')) title.textContent = el.getAttribute('data-affiliate-title');
+        if (desc && el.getAttribute('data-affiliate-desc')) desc.textContent = el.getAttribute('data-affiliate-desc');
+        el.classList.toggle('is-live', live);
+        if (cta) {
+          if (live) {
+            cta.href = url;
+            cta.textContent = el.getAttribute('data-affiliate-cta') || '詳しく見る →';
+            cta.removeAttribute('hidden');
+          } else {
+            cta.setAttribute('hidden', '');
+          }
+        }
+      }
+    }
+
+    /* ── events ── */
+    for (var i = 0; i < els.tabs.length; i++) {
+      (function (tabBtn) {
+        tabBtn.addEventListener('click', function () { setTab(tabBtn.getAttribute('data-tab')); });
+        tabBtn.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          e.preventDefault();
+          var idx = els.tabs.indexOf(tabBtn);
+          var next = els.tabs[(idx + (e.key === 'ArrowRight' ? 1 : els.tabs.length - 1)) % els.tabs.length];
+          setTab(next.getAttribute('data-tab'));
+          next.focus();
+        });
+      })(els.tabs[i]);
+    }
+
+    document.addEventListener('click', function (e) {
+      var goto = e.target.closest ? e.target.closest('[data-goto]') : null;
+      if (goto) { e.preventDefault(); setTab(goto.getAttribute('data-goto')); return; }
+      var link = e.target.closest ? e.target.closest('[data-tab-link]') : null;
+      if (link) { e.preventDefault(); setTab(link.getAttribute('data-tab-link')); return; }
+      var closer = e.target.closest ? e.target.closest('[data-modal-close]') : null;
+      if (closer) { closeModal(); }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && els.modal.classList.contains('is-open')) closeModal();
+    });
+
+    root.addEventListener('hashchange', function () {
+      var h = String(root.location.hash || '').replace(/^#/, '');
+      if (h && h !== state.tab) setTab(h, true);
+    });
+
+    els.amount.addEventListener('input', onAmountInput);
+    els.amount.addEventListener('focus', function () { try { els.amount.select(); } catch (e) {} });
+    els.cumulative.addEventListener('input', onCumulativeInput);
+    els.cumulative.addEventListener('focus', function () { try { els.cumulative.select(); } catch (e) {} });
+    els.rate.addEventListener('input', onRateInput);
+    els.rate.addEventListener('blur', function () {
+      if (!(parseFloat(els.rate.value) > 0)) els.rate.value = String(state.rate);
+    });
+
+    els.quickRow.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-amount]') : null;
+      if (!btn) return;
+      state.amount = parseInt(btn.getAttribute('data-amount'), 10) || 0;
+      els.amount.value = comma(state.amount);
+      renderCalc();
+      saveState();
+    });
+
+    els.addCumulative.addEventListener('click', function () {
+      if (state.amount <= 0) { toast('先に金額を入力してください'); return; }
+      state.cumulative += state.amount;
+      els.cumulative.value = comma(state.cumulative);
+      renderCalc();
+      saveState();
+      toast(formatKRW(state.amount) + ' を累計に追加しました');
+    });
+
+    els.filterRow.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-filter]') : null;
+      if (!btn) return;
+      state.filter = btn.getAttribute('data-filter');
+      renderFilters();
+      renderProductList();
+    });
+
+    els.productGrid.addEventListener('click', function (e) {
+      var askBtn = e.target.closest ? e.target.closest('[data-ask]') : null;
+      if (askBtn) { openAskModal(askBtn.getAttribute('data-ask')); return; }
+      var addBtn = e.target.closest ? e.target.closest('[data-add]') : null;
+      if (addBtn) { addProduct(addBtn.getAttribute('data-add')); return; }
+    });
+
+    els.memoList.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!btn || btn.tagName === 'INPUT') return;
+      var act = btn.getAttribute('data-act');
+      if (act === 'price') return;
+      var li = btn.closest('.memo-item');
+      if (!li) return;
+      var id = li.getAttribute('data-id');
+      var idx = findIndexById(state.cart, id);
+      if (idx < 0) return;
+      var it = state.cart[idx];
+
+      if (act === 'check') {
+        it.checked = !it.checked;
+        li.classList.toggle('is-checked', it.checked);
+        btn.setAttribute('aria-checked', it.checked ? 'true' : 'false');
+        saveState();
+        renderMemoSummary();
+      } else if (act === 'inc') {
+        it.qty = Math.min(99, Math.max(1, Math.floor(Number(it.qty) || 1)) + 1);
+        renderMemo(); saveState();
+      } else if (act === 'dec') {
+        if ((Number(it.qty) || 1) <= 1) { toast('数量は1以上にしてください'); return; }
+        it.qty -= 1;
+        renderMemo(); saveState();
+      } else if (act === 'del') {
+        state.cart.splice(idx, 1);
+        renderMemo(); saveState(); updateProductButtons();
+        toast('削除しました');
+      }
+    });
+
+    els.memoList.addEventListener('input', function (e) {
+      var input = e.target.closest ? e.target.closest('.price-input') : null;
+      if (!input) return;
+      var li = input.closest('.memo-item');
+      if (!li) return;
+      var id = li.getAttribute('data-id');
+      var idx = findIndexById(state.cart, id);
+      if (idx < 0) return;
+      var digits = parseDigits(input.value);
+      var val = digits ? parseInt(digits, 10) : 0;
+      state.cart[idx].price = val;
+      var formatted = digits ? comma(val) : '';
+      if (input.value !== formatted) input.value = formatted;
+      var lineEl = li.querySelector('[data-line]');
+      if (lineEl) lineEl.textContent = val ? formatKRW(val * (Number(state.cart[idx].qty) || 1)) : '—';
+      renderMemoSummary();
+      saveState();
+    });
+
+    els.memoAddForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = String(els.customName.value || '').trim();
+      if (!name) { toast('商品名を入力してください'); els.customName.focus(); return; }
+      var digits = parseDigits(els.customPrice.value);
+      var price = digits ? parseInt(digits, 10) : 0;
+      var newId = 'c-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+      state.cart = addOrIncrement(state.cart, { id: newId, jp: name.slice(0, 60), kr: '', qty: 1, price: price, custom: true });
+      els.customName.value = '';
+      els.customPrice.value = '';
+      renderMemo(); saveState();
+      toast('買い物メモに追加しました');
+    });
+
+    els.memoReset.addEventListener('click', function () {
+      if (!state.cart.length) return;
+      var ok = true;
+      try { ok = root.confirm('買い物メモを空にしますか？'); } catch (e) { ok = true; }
+      if (!ok) return;
+      state.cart = [];
+      renderMemo(); saveState(); updateProductButtons();
+      toast('メモを空にしました');
+    });
+
+    els.koGrid.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-finger]') : null;
+      if (!btn) return;
+      var fid = btn.getAttribute('data-finger');
+      for (var k = 0; k < FINGER_CARDS.length; k++) {
+        if (FINGER_CARDS[k].id === fid) { openBigModal(FINGER_CARDS[k]); return; }
+      }
+    });
+
+    /* ── 初期表示 ── */
+    loadState();
+    els.amount.value = state.amount > 0 ? comma(state.amount) : '';
+    els.rate.value = String(state.rate);
+    els.cumulative.value = state.cumulative > 0 ? comma(state.cumulative) : '';
+
+    renderFilters();
+    renderProductList();
+    renderKoCards();
+    renderMemo();
+    renderCalc();
+    initAffiliateSlots();
+
+    var initial = String((root.location && root.location.hash) || '').replace(/^#/, '');
+    if (initial === 'list' || initial === 'memo' || initial === 'guide' || initial === 'calc') setTab(initial, true);
+    else setTab('calc', true);
+  }
+
+  return api;
+});
+</script>
+</body>
+</html>
