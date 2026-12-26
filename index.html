@@ -272,6 +272,11 @@
   .p-card[data-cat="mask"]{--cat-color:#b85e88;--cat-bg:#fbeaf2}
   .p-card[data-cat="uv"]{--cat-color:#cf6d22;--cat-bg:#fdf0e2}
   .p-card[data-cat="makeup"]{--cat-color:#7259bc;--cat-bg:#efeafb}
+  .p-top{display:flex;align-items:flex-start;gap:11px}
+  .p-ico{flex:none;width:60px;height:60px;border-radius:18px;background:linear-gradient(150deg,#fff 6%,var(--ico-bg,var(--cat-bg)) 100%);border:1px solid rgba(27,42,34,.06);display:grid;place-items:center;overflow:hidden;position:relative;box-shadow:inset 0 -7px 12px rgba(255,255,255,.55)}
+  .p-ico::before{content:"";position:absolute;right:-14px;bottom:-16px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none}
+  .p-ico svg{position:relative;z-index:1;width:50px;height:50px;display:block}
+  .p-top-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
   .p-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .p-cat{font-size:11px;font-weight:800;letter-spacing:.03em;padding:3px 9px;border-radius:999px;background:var(--cat-bg);color:var(--cat-color)}
   .p-flag{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#fff4d8;color:#7f5300;border:1px solid #f0dba6}
@@ -284,6 +289,18 @@
   .p-tags span{font-size:11px;font-weight:700;color:var(--green);background:var(--green-50);border:1px solid rgba(45,106,79,.15);padding:2px 8px;border-radius:999px}
   .p-price{margin:0;font-size:11px;color:var(--muted)}
   .p-price b{font-weight:700;color:var(--ink-2)}
+  .p-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:1px}
+  .p-link{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line-strong);font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--ink-2);text-decoration:none;line-height:1.2;transition:background .15s,transform .08s}
+  .p-link:active{transform:scale(.97)}
+  .p-link:hover{background:#fafcfa}
+  .p-link::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:var(--dot,#9bb0a4)}
+  .p-link::after{content:"↗";font-size:10px;line-height:1;opacity:.65}
+  .p-link.l-oy{border-color:rgba(122,182,72,.45);color:#4a7b1e}
+  .p-link.l-oy::before{background:#7ab648}
+  .p-link.l-qoo{border-color:rgba(224,72,52,.4);color:#b0321f}
+  .p-link.l-qoo::before{background:#e04834}
+  .p-link.l-rak{border-color:rgba(191,0,0,.32);color:#a30000}
+  .p-link.l-rak::before{background:#bf0000}
   .p-actions{display:flex;gap:8px;margin-top:2px}
   .p-actions .btn{flex:1;min-height:42px;font-size:13px;padding:0 6px;border-radius:13px}
   .btn-ko{background:#fff;border:1px solid var(--line-strong);color:var(--ink-2)}
@@ -912,59 +929,109 @@
      「目安（店舗・セールで変動）」として表示する。 */
   var PRODUCTS = [
     /* ─ トナー・ミスト ─ */
-    { id: 'dalba-spray', cat: 'toner', jp: "d'Alba ホワイトトリュフ ファーストスプレーセラム", kr: '달바 화이트 트러플 퍼스트 스프레이 세럼',
+    { id: 'dalba-spray', cat: 'toner', icon: 'mist-spray', q: 'ダルバ ホワイトトリュフ スプレーセラム', en: "d'Alba White Truffle First Spray Serum", jp: "d'Alba ホワイトトリュフ ファーストスプレーセラム", kr: '달바 화이트 트러플 퍼스트 스프레이 세럼',
       reason: '細かいミストの2層スプレーセラム。メイク前のツヤ肌づくりにも、乾燥が気になる時のうるおい補給にも使えます。', tags: ['乾燥', 'ツヤ', '時短'] },
-    { id: 'roundlab-dokdo', cat: 'toner', jp: 'ROUND LAB 1025 独島トナー', kr: '라운드랩 1025 독도 토너',
+    { id: 'roundlab-dokdo', cat: 'toner', icon: 'toner-bottle', q: 'ラウンドラボ 独島トナー', en: 'Round Lab 1025 Dokdo Toner', jp: 'ROUND LAB 1025 独島トナー', kr: '라운드랩 1025 독도 토너',
       reason: '韓国で長く愛される低刺激の水分トナー。大容量で、コットンパックにもたっぷり使えます。', tags: ['敏感肌', 'うるおい', '大容量'] },
-    { id: 'bioheal-mist', cat: 'toner', jp: 'BIOHEAL BOH パンテセル リペアシカ クリームミスト', kr: '바이오힐보 판테셀 리페어시카 크림 미스트',
+    { id: 'bioheal-mist', cat: 'toner', icon: 'cream-mist', q: 'BIOHEAL BOH パンテセル リペアシカ クリームミスト', en: 'BIOHEAL BOH Panthecell Repair Cica Cream Mist', jp: 'BIOHEAL BOH パンテセル リペアシカ クリームミスト', kr: '바이오힐보 판테셀 리페어시카 크림 미스트',
       reason: 'クリームのようなしっとり感のミスト。乾燥や肌荒れが気になる日の保湿に。', tags: ['乾燥', '肌荒れ', '鎮静'] },
 
     /* ─ セラム ─ */
-    { id: 'anua-pdrn', cat: 'serum', jp: 'Anua PDRN ヒアルロン酸カプセル100セラム', kr: '아누아 PDRN 히알루론산 캡슐 100 세럼', flag: '日・韓 売上1位',
+    { id: 'anua-pdrn', cat: 'serum', icon: 'serum-capsule', q: 'アヌア PDRN カプセル100 セラム', en: 'Anua PDRN Capsule 100 Serum', jp: 'Anua PDRN ヒアルロン酸カプセル100セラム', kr: '아누아 PDRN 히알루론산 캡슐 100 세럼', flag: '日・韓 売上1位',
       reason: '日韓の売上ランキングで1位になったPDRNセラム。白いカプセルが目印です。', tags: ['乾燥', '弾力', '毛穴'] },
-    { id: 'torriden-serum', cat: 'serum', jp: 'Torriden ダイブイン 低分子ヒアルロン酸セラム', kr: '토리든 다이브인 저분자 히알루론산 세럼',
+    { id: 'torriden-serum', cat: 'serum', icon: 'serum-drop', q: 'トリデン ダイブイン セラム', en: 'Torriden Dive In Serum', jp: 'Torriden ダイブイン 低分子ヒアルロン酸セラム', kr: '토리든 다이브인 저분자 히알루론산 세럼',
       reason: 'ベタつきにくい低分子ヒアルロン酸の保湿セラム。韓国で定番のロングセラーです。', tags: ['乾燥', '敏感肌', '保湿'] },
-    { id: 'wellage-blue', cat: 'serum', jp: 'WELLAGE リアルヒアルロニック ブルー100アンプル', kr: '웰라쥬 리얼 히알루로닉 블루 100 앰플',
+    { id: 'wellage-blue', cat: 'serum', icon: 'ampoule-blue', q: 'ウェラージュ リアルヒアルロニック ブルー100 アンプル', en: 'Wellage Real Hyaluronic Blue 100 Ampoule', jp: 'WELLAGE リアルヒアルロニック ブルー100アンプル', kr: '웰라쥬 리얼 히알루로닉 블루 100 앰플',
       reason: '青いボトルが目印の高保湿アンプル。乾燥が気になる時の集中ケアに。', tags: ['乾燥', '集中保湿'] },
-    { id: 'medicube-pink', cat: 'serum', jp: 'MEDICUBE PDRN ピンクペプチドアンプル', kr: '메디큐브 PDRN 핑크 펩타이드 앰플',
+    { id: 'medicube-pink', cat: 'serum', icon: 'ampoule-pink', q: 'メディキューブ PDRN ピンクアンプル', en: 'Medicube PDRN Pink Peptide Ampoule', jp: 'MEDICUBE PDRN ピンクペプチドアンプル', kr: '메디큐브 PDRN 핑크 펩타이드 앰플',
       reason: 'ピンクの容器が目印。毛穴とハリが気になる肌のエイジングケアに人気です。', tags: ['毛穴', 'ハリ', 'エイジング'] },
-    { id: 'celimax-retinal', cat: 'serum', jp: 'celimax レチナールショット タイトニングブースター', kr: '셀리맥스 레티날샷 타이트닝 부스터',
+    { id: 'celimax-retinal', cat: 'serum', icon: 'booster-pump', q: 'celimax レチナールショット ブースター', en: 'celimax Retinal Shot Tightening Booster', jp: 'celimax レチナールショット タイトニングブースター', kr: '셀리맥스 레티날샷 타이트닝 부스터',
       reason: 'レチナール配合のハリケアブースター。夜のスキンケアに取り入れるのがおすすめです。', tags: ['ハリ', '毛穴', '夜ケア'] },
 
     /* ─ クリーム ─ */
-    { id: 'aestura-cream', cat: 'cream', jp: 'AESTURA アトバリア365クリーム', kr: '에스트라 아토베리어365 크림',
+    { id: 'aestura-cream', cat: 'cream', icon: 'cream-jar', q: 'AESTURA アトバリア365 クリーム', en: 'AESTURA Atobarrier 365 Cream', jp: 'AESTURA アトバリア365クリーム', kr: '에스트라 아토베리어365 크림',
       reason: '韓国で人気の低刺激バリアクリーム。乾燥やゆらぎが気になる肌に。', tags: ['敏感肌', '乾燥', 'バリア'] },
-    { id: 'snature-cream', cat: 'cream', jp: 'S.NATURE アクアスクワラン水分クリーム', kr: '에스네이처 아쿠아 스쿠알란 수분 크림',
+    { id: 'snature-cream', cat: 'cream', icon: 'cream-water', q: 'S.NATURE アクアスクワラン 水分クリーム', en: 'S.NATURE Aqua Squalane Moisturizing Cream', jp: 'S.NATURE アクアスクワラン水分クリーム', kr: '에스네이처 아쿠아 스쿠알란 수분 크림',
       reason: '軽いのにうるおいが続く水分クリーム。混合肌や朝のメイク前にも。', tags: ['混合肌', '水分', 'ベタつかない'] },
-    { id: 'dralthea-345', cat: 'cream', jp: 'Dr.Althea 345 リリーフクリーム', kr: '닥터알테아 345 릴리프 크림',
+    { id: 'dralthea-345', cat: 'cream', icon: 'cream-tube-pink', q: 'Dr.Althea 345 リリーフクリーム', en: 'Dr.Althea 345 Relief Cream', jp: 'Dr.Althea 345 リリーフクリーム', kr: '닥터알테아 345 릴리프 크림',
       reason: 'ピンクのパッケージが目印の鎮静クリーム。赤みや肌荒れが気になる時に。', tags: ['赤み', '肌荒れ', '鎮静'] },
 
     /* ─ マスク ─ */
-    { id: 'mediheal-mask', cat: 'mask', jp: 'MEDIHEAL マデカソサイド エッセンシャルマスク', kr: '메디힐 마데카소사이드 에센셜 마스크',
+    { id: 'mediheal-mask', cat: 'mask', icon: 'sheet-mask', q: 'メディヒール マデカソサイド エッセンシャルマスク', en: 'MEDIHEAL Madecassoside Essential Mask', jp: 'MEDIHEAL マデカソサイド エッセンシャルマスク', kr: '메디힐 마데카소사이드 에센셜 마스크',
       reason: '鎮静ケアに人気のデイリーマスク。旅行中の肌ケアやまとめ買いにも。', tags: ['肌荒れ', '赤み', 'デイリー'] },
-    { id: 'torriden-mask', cat: 'mask', jp: 'Torriden ダイブイン マスク', kr: '토리든 다이브인 마스크',
+    { id: 'torriden-mask', cat: 'mask', icon: 'sheet-mask-water', q: 'トリデン ダイブイン マスク', en: 'Torriden Dive In Mask', jp: 'Torriden ダイブイン マスク', kr: '토리든 다이브인 마스크',
       reason: 'ダイブインセラムと同じ保湿ラインのマスク。乾燥が気になる日の夜に。', tags: ['乾燥', '保湿', 'デイリー'] },
 
     /* ─ UVケア ─ */
-    { id: 'roundlab-sun', cat: 'uv', jp: 'ROUND LAB 白樺水分サンクリーム', kr: '라운드랩 자작나무 수분 선크림',
+    { id: 'roundlab-sun', cat: 'uv', icon: 'sun-cream', q: 'ラウンドラボ 白樺 水分 サンクリーム', en: 'Round Lab Birch Juice Moisturizing Sun Cream', jp: 'ROUND LAB 白樺水分サンクリーム', kr: '라운드랩 자작나무 수분 선크림',
       reason: '白樺エキス配合のみずみずしいUVクリーム。重い日焼け止めが苦手な人に。', tags: ['乾燥', '敏感肌', 'UV'] },
-    { id: 'dalba-sun-purple', cat: 'uv', jp: "d'Alba ウォータフルトーンアップサンクリーム パープル", kr: '달바 워터풀 톤업 선크림 퍼플',
+    { id: 'dalba-sun-purple', cat: 'uv', icon: 'sun-purple', q: 'ダルバ トーンアップ サンクリーム パープル', en: "d'Alba Waterfull Tone-Up Sun Cream Purple", jp: "d'Alba ウォータフルトーンアップサンクリーム パープル", kr: '달바 워터풀 톤업 선크림 퍼플',
       reason: '紫の補正効果でくすみをカバー。下地いらずでツヤ肌に仕上がります。', tags: ['くすみ', 'トーンアップ', 'UV'] },
-    { id: 'skin1004-sun', cat: 'uv', jp: 'SKIN1004 センテラ ヒアルーシカ ウォーターフィット サンセラム', kr: '스킨1004 센텔라 히알루시카 워터핏 선세럼',
+    { id: 'skin1004-sun', cat: 'uv', icon: 'sun-serum', q: 'SKIN1004 センテラ ヒアルーシカ サンセラム', en: 'SKIN1004 Centella Hyalu-Cica Water-Fit Sun Serum', jp: 'SKIN1004 センテラ ヒアルーシカ ウォーターフィット サンセラム', kr: '스킨1004 센텔라 히알루시카 워터핏 선세럼',
       reason: 'ツボクサエキス配合の水感UVセラム。さっぱりした使い心地が好きな人に。', tags: ['敏感肌', 'さっぱり', 'UV'] },
 
     /* ─ メイク ─ */
-    { id: 'jsm-cushion', cat: 'makeup', jp: 'JUNG SAEM MOOL エッセンシャル スキンヌーダークッション', kr: '정샘물 에센셜 스킨 누더 쿠션',
+    { id: 'jsm-cushion', cat: 'makeup', icon: 'cushion', q: 'ジョンセムル スキンヌーダー クッション', en: 'JUNG SAEM MOOL Essential Skin Nuder Cushion', jp: 'JUNG SAEM MOOL エッセンシャル スキンヌーダークッション', kr: '정샘물 에센셜 스킨 누더 쿠션',
       reason: '韓国で人気の“素肌っぽいツヤ”のクッション。厚塗り感が出にくい仕上がりです。', tags: ['ツヤ', 'カバー', 'クッション'] },
-    { id: 'cosnori-brow', cat: 'makeup', jp: 'COSNORI イージー ブロウ ムード チェンジャー', kr: '코스노리 이지 브로우 무드 체인저',
+    { id: 'cosnori-brow', cat: 'makeup', icon: 'brow-mascara', q: 'コスノリ イージー ブロウ ムードチェンジャー', en: 'COSNORI Easy Brow Mood Changer', jp: 'COSNORI イージー ブロウ ムード チェンジャー', kr: '코스노리 이지 브로우 무드 체인저',
       reason: '眉毛の色をひと塗りで変えられる眉マスカラ。時短メイクに。', tags: ['眉マスカラ', '時短'] },
-    { id: 'fwee-gloss', cat: 'makeup', jp: 'fwee 3D ボリューミンググロス', kr: '퓌 3D 볼류밍 글로스',
+    { id: 'fwee-gloss', cat: 'makeup', icon: 'lip-gloss', q: 'fwee 3D ボリューミング グロス', en: 'fwee 3D Voluming Gloss', jp: 'fwee 3D ボリューミンググロス', kr: '퓌 3D 볼류밍 글로스',
       reason: 'ぷっくりツヤ唇になれるプランプグロス。透明感のある唇に。', tags: ['ツヤ', 'プランプ', '唇'] },
-    { id: 'wakemake-palette', cat: 'makeup', jp: 'WAKEMAKE ソフトブラーリング アイパレット', kr: '웨이크메이크 소프트 블러링 아이 팔레트',
+    { id: 'wakemake-palette', cat: 'makeup', icon: 'eyeshadow', q: 'ウェイクメイク ソフトブラーリング アイパレット', en: 'WAKEMAKE Soft Blurring Eye Palette', jp: 'WAKEMAKE ソフトブラーリング アイパレット', kr: '웨이크메이크 소프트 블러링 아이 팔레트',
       reason: 'ふんわりぼかせる多色アイパレット。日常にも韓国っぽい目元にも。', tags: ['アイシャドウ', '韓国風', 'ブラー'] },
-    { id: 'sonatural-fixer', cat: 'makeup', jp: 'SO.NATURAL オールデイタイト セッティングフィクサー', kr: '소내추럴 올 데이 타이트 세팅 픽서',
+    { id: 'sonatural-fixer', cat: 'makeup', icon: 'fixer-spray', q: 'ソナチュラル オールデイタイト セッティングフィクサー', en: 'SO.NATURAL All Day Tight Setting Fixer', jp: 'SO.NATURAL オールデイタイト セッティングフィクサー', kr: '소내추럴 올 데이 타이트 세팅 픽서',
       reason: 'メイクの仕上げにひと吹き。崩れ・テカリが気になる日に。', tags: ['メイク崩れ', 'テカリ', 'キープ'] }
   ];
+
+  /* ══════════════ 自社描き下ろしミニSVGイラスト（21品） ══════════════
+     ブランドロゴ・商品写真は使わず、容器の形と色から描いたフラットイラスト。
+     すべてこのHTML内のインラインSVG（外部画像・CDNなし）。
+     bg はカード左のパステル枠の背景色。 */
+  var ICON_ART = {
+    'mist-spray': { bg: '#fdf1dc', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="26" y="7" width="12" height="6" rx="2.5" fill="#6b8f7d"/><path d="M21 9h9v4h-7a2 2 0 0 1-2-2V9Z" fill="#6b8f7d"/><rect x="28" y="13" width="8" height="6" rx="1.5" fill="#d9c9ab"/><rect x="23" y="18" width="18" height="38" rx="7" fill="#fffaf0" stroke="#e9d7b8" stroke-width="1.4"/><path d="M23 37c5 2.4 11-2.4 18 0v12a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7V37Z" fill="#f6c778"/><path d="M23 37c5 2.4 11-2.4 18 0" fill="none" stroke="#e5a94a" stroke-width="1.3"/><rect x="27" y="40" width="10" height="9" rx="3" fill="#fff" opacity=".9"/><circle cx="14" cy="15" r="2" fill="#f3c98b"/><circle cx="10" cy="23" r="1.4" fill="#f3c98b"/><circle cx="50" cy="13" r="2" fill="#b7e4c7"/><circle cx="54" cy="21" r="1.4" fill="#b7e4c7"/><circle cx="18" cy="8" r="1.3" fill="#e8d9bd"/></svg>' },
+    'toner-bottle': { bg: '#e8f2fa', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="25" y="6" width="14" height="9" rx="3" fill="#3f7fc4"/><rect x="28" y="14" width="8" height="5" fill="#cfe6fb"/><rect x="19" y="18" width="26" height="38" rx="9" fill="#f1f8fe" stroke="#bfdcf7" stroke-width="1.4"/><path d="M19 40c5 3 10-3 15 0s9 3 11 0v7a9 9 0 0 1-9 9h-8a9 9 0 0 1-9-9v-7Z" fill="#a9d2f4"/><path d="M32 26c4.6 5.2 6.6 8.3 6.6 11a6.6 6.6 0 1 1-13.2 0c0-2.7 2-5.8 6.6-11Z" fill="#4b93c9"/><path d="M29 39.5c.3 1.7 1.4 2.8 3 3.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>' },
+    'cream-mist': { bg: '#dcf3f0', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="27" y="6" width="10" height="7" rx="2.5" fill="#2f6f6a"/><path d="M22 9h6v4h-4a2 2 0 0 1-2-2V9Z" fill="#2f6f6a"/><rect x="28" y="13" width="8" height="5" rx="1.5" fill="#bfe0dc"/><rect x="22" y="18" width="20" height="38" rx="8" fill="#f4fbfa" stroke="#bfe0dc" stroke-width="1.4"/><path d="M22 37h20v11a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8V37Z" fill="#8fd0ca"/><rect x="22" y="34" width="20" height="3" fill="#f4fbfa"/><rect x="27" y="23" width="10" height="8" rx="3" fill="#fff"/><path d="M30 27h4" stroke="#58b6b0" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="14" cy="14" r="1.8" fill="#8fd0ca"/><circle cx="10" cy="21" r="1.3" fill="#8fd0ca"/><circle cx="50" cy="13" r="1.8" fill="#8fd0ca"/><circle cx="53" cy="20" r="1.3" fill="#8fd0ca"/></svg>' },
+    'serum-capsule': { bg: '#e6f5ec', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="29" y="5" width="6" height="8" rx="3" fill="#7d8a82"/><rect x="25" y="12" width="14" height="5" rx="1.5" fill="#dbe6e0"/><rect x="28" y="17" width="8" height="6" fill="#eef3f0"/><rect x="22" y="22" width="20" height="35" rx="8" fill="#ffffff" stroke="#d5e2da" stroke-width="1.4"/><path d="M22 39h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8V39Z" fill="#e9f6ee"/><circle cx="28" cy="33" r="3" fill="#fff" stroke="#bfd6c8" stroke-width="1.2"/><circle cx="36" cy="38" r="2.7" fill="#fff" stroke="#bfd6c8" stroke-width="1.2"/><circle cx="29" cy="44" r="2.8" fill="#fff" stroke="#bfd6c8" stroke-width="1.2"/><circle cx="36" cy="31" r="1.8" fill="#9fd8b8"/><circle cx="27" cy="27" r="1.5" fill="#9fd8b8"/><rect x="26" y="49" width="12" height="4" rx="2" fill="#dff3e7"/></svg>' },
+    'serum-drop': { bg: '#e3f0fc', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="29" y="5" width="6" height="8" rx="3" fill="#3f7fc4"/><rect x="25" y="12" width="14" height="5" rx="1.5" fill="#cfe6fb"/><rect x="28" y="17" width="8" height="6" fill="#e8f2fa"/><rect x="22" y="22" width="20" height="35" rx="8" fill="#f4f9fe" stroke="#c6def5" stroke-width="1.4"/><path d="M22 36h20v13a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8V36Z" fill="#cfe6fb"/><path d="M32 29c3.4 4 4.9 6.4 4.9 8.4a4.9 4.9 0 1 1-9.8 0c0-2 1.5-4.4 4.9-8.4Z" fill="#6aa9e9"/><circle cx="30" cy="39" r="1.3" fill="#fff"/><circle cx="15" cy="24" r="1.6" fill="#cfe6fb"/><circle cx="49" cy="20" r="1.6" fill="#cfe6fb"/></svg>' },
+    'ampoule-blue': { bg: '#e1eefb', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M29 6h6v7l3 4v4H26v-4l3-4V6Z" fill="#bfd9f4"/><rect x="24" y="20" width="16" height="6" rx="2" fill="#3f7fc4"/><rect x="21" y="25" width="22" height="32" rx="8" fill="#eff7fe" stroke="#a9cdf0" stroke-width="1.4"/><path d="M21 37h22v12a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8V37Z" fill="#6aa9e9"/><rect x="26" y="41" width="12" height="7" rx="3" fill="#fff" opacity=".9"/><circle cx="49" cy="18" r="2" fill="#a9d2f4"/><circle cx="53" cy="26" r="1.3" fill="#a9d2f4"/><circle cx="13" cy="16" r="1.4" fill="#cfe6fb"/></svg>' },
+    'ampoule-pink': { bg: '#fde8f0', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="28" y="5" width="8" height="10" rx="3" fill="#d9668c"/><rect x="25" y="14" width="14" height="5" rx="1.5" fill="#fbd7e4"/><rect x="22" y="19" width="20" height="38" rx="9" fill="#fdf1f6" stroke="#f3b8cd" stroke-width="1.4"/><path d="M22 33h20v16a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8V33Z" fill="#f6a6c1"/><path d="M32 26c3 3.6 4.3 5.7 4.3 7.5a4.3 4.3 0 1 1-8.6 0c0-1.8 1.3-3.9 4.3-7.5Z" fill="#fff"/><path d="M50 13l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2 1.2-3Z" fill="#f6a6c1"/><circle cx="13" cy="22" r="1.6" fill="#fbd7e4"/></svg>' },
+    'booster-pump': { bg: '#fcf1dc', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M24 8h12v4h4v4H24V8Z" fill="#7d8a82"/><rect x="29" y="16" width="6" height="5" fill="#c9d6ce"/><rect x="21" y="20" width="22" height="37" rx="6" fill="#fff9ee" stroke="#ead9b8" stroke-width="1.4"/><path d="M21 38h22v13a6 6 0 0 1-6 6h-10a6 6 0 0 1-6-6V38Z" fill="#f3c98b"/><rect x="26" y="26" width="12" height="8" rx="2.5" fill="#fff"/><path d="M28 30h8" stroke="#c98a1e" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M49 21l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1 1-2.4Z" fill="#f3c98b"/></svg>' },
+    'cream-jar': { bg: '#f7efdc', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="20" y="15" width="24" height="6" rx="3" fill="#f4ead3"/><rect x="16" y="19" width="32" height="10" rx="4" fill="#e8dcc2"/><rect x="18" y="29" width="28" height="26" rx="9" fill="#fffdf6" stroke="#e6d8bd" stroke-width="1.4"/><path d="M18 46h28a9 9 0 0 1-9 9h-10a9 9 0 0 1-9-9Z" fill="#f7e7c3"/><rect x="24" y="35" width="16" height="8" rx="3" fill="#fff"/><path d="M28 39h8" stroke="#c98a1e" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="49" cy="15" r="2" fill="#f3d38d"/></svg>' },
+    'cream-water': { bg: '#e2f4f6', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="20" y="15" width="24" height="6" rx="3" fill="#dff3f5"/><rect x="17" y="19" width="30" height="9" rx="4" fill="#bfe4ea"/><rect x="18" y="28" width="28" height="27" rx="9" fill="#f4fbfc" stroke="#bfe4ea" stroke-width="1.4"/><path d="M18 44c4 2.5 8-2.5 12 0s9 2.5 16 0v2a9 9 0 0 1-9 9h-10a9 9 0 0 1-9-9v-2Z" fill="#a9dde6"/><path d="M32 31c2.7 3.3 3.9 5.2 3.9 6.8a3.9 3.9 0 1 1-7.8 0c0-1.6 1.2-3.5 3.9-6.8Z" fill="#58b6b0"/><circle cx="50" cy="13" r="2" fill="#a9dde6"/><circle cx="13" cy="20" r="1.5" fill="#a9dde6"/></svg>' },
+    'cream-tube-pink': { bg: '#fce4ee', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="21" y="10" width="22" height="5" rx="2" fill="#f0a8c2"/><path d="M22 14c6-2 14-2 20 0l2 34c0 2-3 3-12 3s-12-1-12-3l2-34Z" fill="#fbd7e4" stroke="#f0a8c2" stroke-width="1.4"/><rect x="24" y="49" width="16" height="9" rx="3" fill="#b85e88"/><rect x="25" y="25" width="14" height="14" rx="4" fill="#fff" opacity=".92"/><circle cx="29" cy="32" r="1.6" fill="#b85e88"/><circle cx="32" cy="32" r="1.6" fill="#b85e88"/><circle cx="35" cy="32" r="1.6" fill="#b85e88"/><path d="M28 37h8" stroke="#f0a8c2" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="50" cy="16" r="2.5" fill="#fbd7e4"/></svg>' },
+    'sheet-mask': { bg: '#e3f4e9', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="15" y="11" width="34" height="42" rx="6" fill="#eef8f1" stroke="#b7e0c8" stroke-width="1.4"/><path d="M15 18h5" stroke="#9fd3b6" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="32" cy="35" rx="11" ry="13" fill="#fff" stroke="#9fd3b6" stroke-width="1.3"/><ellipse cx="27.5" cy="33" rx="2.4" ry="1.6" fill="#dff3e7"/><ellipse cx="36.5" cy="33" rx="2.4" ry="1.6" fill="#dff3e7"/><path d="M29 41c2 1.4 4 1.4 6 0" stroke="#9fd3b6" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M41 49c2-4 5-5 7-5-1 4-3 6-7 5Z" fill="#52b788"/></svg>' },
+    'sheet-mask-water': { bg: '#e4f1fc', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="15" y="11" width="34" height="42" rx="6" fill="#eef6fe" stroke="#a9cdf0" stroke-width="1.4"/><path d="M15 18h5" stroke="#8fbde8" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="32" cy="35" rx="11" ry="13" fill="#fff" stroke="#8fbde8" stroke-width="1.3"/><ellipse cx="27.5" cy="33" rx="2.4" ry="1.6" fill="#cfe6fb"/><ellipse cx="36.5" cy="33" rx="2.4" ry="1.6" fill="#cfe6fb"/><path d="M29 41c2 1.4 4 1.4 6 0" stroke="#8fbde8" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M43 43c2.4 2.9 3.4 4.6 3.4 6a3.4 3.4 0 1 1-6.8 0c0-1.4 1-3.1 3.4-6Z" fill="#6aa9e9"/><circle cx="50" cy="19" r="1.8" fill="#a9cdf0"/></svg>' },
+    'sun-cream': { bg: '#e7f3fc', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="47" cy="15" r="5" fill="#f7c65c"/><g stroke="#f7c65c" stroke-width="1.9" stroke-linecap="round"><path d="M47 6v2.5"/><path d="M47 21.5V24"/><path d="M38 15h2.5"/><path d="M53.5 15H56"/><path d="M40.6 8.6l1.8 1.8"/><path d="M51.6 19.6l1.8 1.8"/><path d="M53.4 8.6l-1.8 1.8"/><path d="M42.4 19.6l-1.8 1.8"/></g><rect x="21" y="12" width="18" height="5" rx="2" fill="#a9d2f4"/><path d="M20 16h20l3 29c0 2-4 3-13 3s-13-1-13-3l3-29Z" fill="#f4faff" stroke="#bfdcf7" stroke-width="1.4"/><rect x="23" y="48" width="14" height="7" rx="2.5" fill="#4b93c9"/><rect x="24" y="25" width="12" height="13" rx="3" fill="#dff0ff"/><circle cx="30" cy="31.5" r="3.4" fill="#f7c65c"/></svg>' },
+    'sun-purple': { bg: '#eee8fb', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="47" cy="14" r="4.5" fill="#f7c65c"/><g stroke="#f7c65c" stroke-width="1.8" stroke-linecap="round"><path d="M47 6v2"/><path d="M47 20v2"/><path d="M39 14h2"/><path d="M53 14h2"/><path d="M41.3 8.3l1.6 1.6"/><path d="M51.1 18.1l1.6 1.6"/><path d="M52.7 8.3l-1.6 1.6"/><path d="M42.9 18.1l-1.6 1.6"/></g><rect x="21" y="12" width="18" height="5" rx="2" fill="#b9a4e8"/><path d="M20 16h20l3 29c0 2-4 3-13 3s-13-1-13-3l3-29Z" fill="#f7f2fe" stroke="#cdbcf0" stroke-width="1.4"/><rect x="23" y="48" width="14" height="7" rx="2.5" fill="#7259bc"/><rect x="24" y="25" width="12" height="13" rx="3" fill="#e9e0fb"/><path d="M30 27l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3 1.3-3.2Z" fill="#7259bc"/><circle cx="15" cy="24" r="1.5" fill="#cdbcf0"/></svg>' },
+    'sun-serum': { bg: '#e4f5ea', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="48" cy="14" r="4.5" fill="#f7c65c"/><g stroke="#f7c65c" stroke-width="1.8" stroke-linecap="round"><path d="M48 6v2"/><path d="M48 20v2"/><path d="M40 14h2"/><path d="M54 14h2"/><path d="M42.3 8.3l1.6 1.6"/><path d="M52.1 18.1l1.6 1.6"/><path d="M53.7 8.3l-1.6 1.6"/><path d="M43.9 18.1l-1.6 1.6"/></g><rect x="28" y="8" width="8" height="8" rx="3" fill="#7d8a82"/><rect x="24" y="15" width="16" height="4" rx="1.5" fill="#dbe6e0"/><rect x="22" y="19" width="20" height="38" rx="8" fill="#f6faf4" stroke="#cfe3d5" stroke-width="1.4"/><path d="M22 34h20v15a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8V34Z" fill="#cdebd8"/><circle cx="32" cy="40" r="4.5" fill="#f7c65c"/><g stroke="#f7c65c" stroke-width="1.5" stroke-linecap="round"><path d="M32 33.5v1.5"/><path d="M32 45v1.5"/><path d="M25.5 40H27"/><path d="M37 40h1.5"/></g><rect x="27" y="23" width="10" height="5" rx="2" fill="#fff"/></svg>' },
+    'cushion': { bg: '#fbe9f1', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="14" y="12" width="36" height="14" rx="6" fill="#f3e6f1" stroke="#d8c3d5" stroke-width="1.4"/><ellipse cx="32" cy="19" rx="12" ry="4" fill="#fff"/><rect x="16" y="28" width="32" height="26" rx="9" fill="#fbf4fa" stroke="#d8c3d5" stroke-width="1.4"/><ellipse cx="30" cy="37" rx="11" ry="5" fill="#f3c98b"/><ellipse cx="30" cy="36" rx="7.5" ry="3" fill="#fbe3bd"/><circle cx="42" cy="44" r="6" fill="#f6a6c1"/><path d="M38.5 44h7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M22 49h13" stroke="#e3cfe0" stroke-width="2" stroke-linecap="round"/></svg>' },
+    'brow-mascara': { bg: '#f4eadc', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 19c8-5 18-6 26-4" stroke="#8a6a4a" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="37" y="9" width="9" height="14" rx="4.5" fill="#8a6a4a"/><path d="M37 12.5h9M37 16h9M37 19.5h9" stroke="#d8b88e" stroke-width="1.2"/><rect x="39.5" y="23" width="4" height="18" fill="#d8b88e"/><rect x="36" y="40" width="11" height="16" rx="3.5" fill="#f3c98b" stroke="#e2b06a" stroke-width="1.2"/><circle cx="41.5" cy="48" r="2" fill="#fff" opacity=".85"/></svg>' },
+    'lip-gloss': { bg: '#fde7ee', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="26" y="9" width="14" height="15" rx="4" fill="#d9668c"/><rect x="29" y="13" width="8" height="7" rx="3" fill="#fbd7e4"/><rect x="24" y="24" width="18" height="32" rx="7" fill="#fdecf2" stroke="#f3b8cd" stroke-width="1.4"/><path d="M24 34h18v15a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7V34Z" fill="#f58bab"/><path d="M28 40c1.5 3 6 4.5 10 2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".85"/><path d="M49 21l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1 1-2.4Z" fill="#f58bab"/><circle cx="14" cy="30" r="1.6" fill="#fbd7e4"/></svg>' },
+    'eyeshadow': { bg: '#efe8fa', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="24" y="4" width="16" height="5" rx="2.5" fill="#7259bc"/><rect x="30" y="9" width="4" height="11" rx="2" fill="#b9a4e8"/><rect x="12" y="20" width="40" height="30" rx="7" fill="#f6f1fc" stroke="#cdbcf0" stroke-width="1.4"/><rect x="16" y="24" width="10" height="9" rx="2.5" fill="#f6c1d2"/><rect x="27" y="24" width="10" height="9" rx="2.5" fill="#f3c98b"/><rect x="38" y="24" width="10" height="9" rx="2.5" fill="#c9a6e6"/><rect x="16" y="35" width="10" height="9" rx="2.5" fill="#e9a08a"/><rect x="27" y="35" width="10" height="9" rx="2.5" fill="#d8b88e"/><rect x="38" y="35" width="10" height="9" rx="2.5" fill="#a58bdc"/></svg>' },
+    'fixer-spray': { bg: '#ede7fa', svg: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="27" y="6" width="10" height="7" rx="2.5" fill="#7259bc"/><rect x="29" y="13" width="6" height="4" fill="#c9b9ec"/><rect x="21" y="17" width="22" height="39" rx="8" fill="#f9f6fe" stroke="#d5c8f0" stroke-width="1.4"/><path d="M21 38h22v10a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8V38Z" fill="#cdbcf0"/><rect x="26" y="24" width="12" height="10" rx="3" fill="#fff"/><path d="M32 26.5l3.5 1.3v2.6c0 2-1.5 3.3-3.5 4.2-2-.9-3.5-2.2-3.5-4.2v-2.6L32 26.5Z" fill="#7259bc"/><path d="M12 15c2-3 5-3 7 0" stroke="#b9a4e8" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M9 21c2-3 5-3 7 0" stroke="#d5c8f0" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M48 13c2-3 5-3 7 0" stroke="#b9a4e8" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M51 19c2-3 5-3 7 0" stroke="#d5c8f0" stroke-width="2" stroke-linecap="round" fill="none"/></svg>' }
+  };
+
+  /* 各商品の公式検索リンク（提携ではなく純粋な検索URL。写真・実売価格の確認用） */
+  var SEARCH_PROVIDERS = [
+    { cls: 'l-oy', label: '公式', site: 'OLIVE YOUNG Global', build: function (p) { return 'https://global.oliveyoung.com/kr/search/results?query=' + encodeURIComponent(p.en || p.jp); } },
+    { cls: 'l-qoo', label: 'Qoo10', site: 'Qoo10', build: function (p) { return 'https://www.qoo10.jp/s/?keyword=' + encodeURIComponent(p.q || p.jp); } },
+    { cls: 'l-rak', label: '楽天', site: '楽天市場', build: function (p) { return 'https://search.rakuten.co.jp/search/mall/' + encodeURIComponent(p.q || p.jp) + '/'; } }
+  ];
+
+  function iconArtFor(key) {
+    if (key && ICON_ART[key]) return ICON_ART[key];
+    return ICON_ART['mist-spray'];
+  }
+
+  function searchLinksHtml(p) {
+    var out = '';
+    for (var i = 0; i < SEARCH_PROVIDERS.length; i++) {
+      var s = SEARCH_PROVIDERS[i];
+      var kw = s.cls === 'l-oy' ? (p.en || p.jp) : (p.q || p.jp);
+      out += '<a class="p-link ' + s.cls + '" href="' + escapeHtml(s.build(p)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escapeHtml(s.site + 'で「' + kw + '」を検索（新しいタブ）') + '">' + escapeHtml(s.label) + '</a>';
+    }
+    return '<div class="p-links" role="group" aria-label="公式サイトで写真と価格を探す">' + out + '</div>';
+  }
 
   /* 商品カードの「韓国語で聞く」ポップアップ用フレーズ */
   var ASK_PHRASES = [
@@ -1201,6 +1268,10 @@
     normalizeCart: normalizeCart,
     findProduct: findProduct,
     escapeHtml: escapeHtml,
+    ICON_ART: ICON_ART,
+    SEARCH_PROVIDERS: SEARCH_PROVIDERS,
+    iconArtFor: iconArtFor,
+    searchLinksHtml: searchLinksHtml,
     initApp: initApp
   };
 
@@ -1410,14 +1481,21 @@
       var inCart = !!findCartItem(p.id);
       var tags = '';
       for (var i = 0; i < p.tags.length; i++) { tags += '<span>#' + escapeHtml(p.tags[i]) + '</span>'; }
-      return '<article class="p-card" data-cat="' + p.cat + '" data-id="' + p.id + '">' +
-        '<div class="p-head"><span class="p-cat">' + escapeHtml(CAT_LABEL[p.cat]) + '</span>' +
-        (p.flag ? '<span class="p-flag">' + escapeHtml(p.flag) + '</span>' : '') + '</div>' +
-        '<h3 class="p-jp">' + escapeHtml(p.jp) + '</h3>' +
+      var art = iconArtFor(p.icon);
+      return '<article class="p-card" data-cat="' + p.cat + '" data-icon="' + escapeHtml(p.icon || '') + '" data-id="' + p.id + '">' +
+        '<div class="p-top">' +
+          '<div class="p-ico" style="--ico-bg:' + art.bg + '" aria-hidden="true">' + art.svg + '</div>' +
+          '<div class="p-top-main">' +
+            '<div class="p-head"><span class="p-cat">' + escapeHtml(CAT_LABEL[p.cat]) + '</span>' +
+            (p.flag ? '<span class="p-flag">' + escapeHtml(p.flag) + '</span>' : '') + '</div>' +
+            '<h3 class="p-jp">' + escapeHtml(p.jp) + '</h3>' +
+          '</div>' +
+        '</div>' +
         '<div class="p-kr-box"><span class="p-kr-label">店員さんに見せる韓国語</span><p class="p-kr" lang="ko">' + escapeHtml(p.kr) + '</p></div>' +
         '<p class="p-reason">' + escapeHtml(p.reason) + '</p>' +
         '<div class="p-tags">' + tags + '</div>' +
         '<p class="p-price">参考価格：<b>目安（店舗・セールで変動）</b></p>' +
+        searchLinksHtml(p) +
         '<div class="p-actions">' +
           '<button type="button" class="btn btn-ko" data-ask="' + p.id + '">' + ICON_CHAT + '韓国語で聞く</button>' +
           '<button type="button" class="btn btn-add' + (inCart ? ' is-added' : '') + '" data-add="' + p.id + '" title="もう一度押すと数量が1つ増えます">' + (inCart ? '✓ 追加済み（+1）' : '＋ リストに追加') + '</button>' +

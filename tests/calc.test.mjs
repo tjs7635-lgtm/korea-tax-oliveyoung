@@ -237,6 +237,36 @@ test('人気アイテムは21件、カテゴリ内訳と必須項目が揃って
   assert.ok(krs.includes('정샘물 에센셜 스킨 누더 쿠션'));
   assert.ok(krs.includes('퓌 3D 볼류밍 글로스'));
 });
+test('全商品に自社SVGアイコンと言語別検索キーワードが揃っている', () => {
+  assert.equal(Object.keys(T.ICON_ART).length, 21);
+  const svgs = new Set();
+  for (const p of T.PRODUCTS) {
+    assert.ok(p.icon && T.ICON_ART[p.icon], 'アイコン未定義: ' + p.id);
+    const art = T.ICON_ART[p.icon];
+    assert.ok(art.svg.includes('<svg') && art.svg.includes('viewBox="0 0 64 64"'), 'SVG形式: ' + p.id);
+    assert.ok(art.svg.includes('aria-hidden="true"'), 'SVGに aria-hidden なし: ' + p.id);
+    assert.ok(/^#[0-9a-f]{6}$/i.test(art.bg), '背景色が不正: ' + p.id);
+    assert.ok(p.q && p.en, '検索キーワード欠落: ' + p.id);
+    // ブランドロゴ・商品写真・外部参照は使わない
+    assert.ok(!/<image|href=|https?:|<script/i.test(art.svg), 'SVGに外部参照があります: ' + p.id);
+    svgs.add(art.svg);
+  }
+  assert.equal(svgs.size, 21, 'アイコンが21品で重複しています');
+});
+test('公式検索リンク（公式・Qoo10・楽天）が安全な属性で作られる', () => {
+  const enc = (s) => T.escapeHtml(encodeURIComponent(s));
+  for (const p of T.PRODUCTS) {
+    const links = T.searchLinksHtml(p);
+    assert.ok(links.includes('https://global.oliveyoung.com/kr/search/results?query=' + enc(p.en)), '公式URL: ' + p.id);
+    assert.ok(links.includes('https://www.qoo10.jp/s/?keyword=' + enc(p.q)), 'Qoo10URL: ' + p.id);
+    assert.ok(links.includes('https://search.rakuten.co.jp/search/mall/' + enc(p.q) + '/'), '楽天URL: ' + p.id);
+    assert.equal((links.match(/<a /g) || []).length, 3, 'リンク数: ' + p.id);
+    assert.equal((links.match(/target="_blank"/g) || []).length, 3, 'target: ' + p.id);
+    assert.equal((links.match(/rel="noopener noreferrer"/g) || []).length, 3, 'rel: ' + p.id);
+    assert.ok(!/\ssponsored\b/.test(links), '検索リンクに sponsored は不要: ' + p.id);
+    assert.ok(!/\s/.test(links.match(/href="([^"]+)"/)[1]), 'URLに生の空白が残っています: ' + p.id);
+  }
+});
 test('カテゴリフィルターは 7 個（すべて＋6カテゴリ）', () => {
   assert.equal(T.CATEGORIES.length, 7);
   assert.equal(T.CATEGORIES[0].key, 'all');
@@ -276,11 +306,19 @@ test('外部CDN・外部スクリプトに依存しない', () => {
 test('免責文（還付運営会社の料率表・店舗基準）が入っている', () => {
   assert.ok(html.includes('実際の還付額は還付運営会社（Global Tax Free 等）の料率表および店舗の基準により異なります'));
 });
-test('アフィリエイト枠が3つ、data-affiliate-slot 構造で存在する', () => {
+test('アフィリエイト枠が3つ、Klookのみ有効（aid=150497）で他2枠はプレースホルダー', () => {
   const noComments = html.replace(/<!--[\s\S]*?-->/g, '');
   const slots = [...noComments.matchAll(/<article[^>]*data-affiliate-slot="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(slots, ['klook-esim-arex', 'agoda-trip-hotel', 'qoo10-rakuten-cosme']);
-  assert.equal((noComments.match(/data-affiliate-enabled="false"/g) || []).length, 3);
+  assert.equal((noComments.match(/data-affiliate-enabled="true"/g) || []).length, 1);
+  assert.equal((noComments.match(/data-affiliate-enabled="false"/g) || []).length, 2);
+  assert.ok(noComments.includes('aid=150497'), 'Klook 提携リンク（aid=150497）が消えています');
+});
+test('商品カード用のパステルアイコン枠と検索リンクのCSS・描画がある', () => {
+  assert.ok(html.includes('.p-ico{'), '.p-ico CSS がありません');
+  assert.ok(html.includes('.p-links{'), '.p-links CSS がありません');
+  assert.ok(scriptCode.includes('class="p-ico"'), 'カードに p-ico の描画がありません');
+  assert.ok(scriptCode.includes('searchLinksHtml(p)'), 'カードに検索リンクの描画がありません');
 });
 test('下部タブ4つ（免税計算機 / 人気リスト / 買い物メモ / 旅行ガイド）', () => {
   const tabs = [...html.matchAll(/class="tab-label">([^<]+)</g)].map((m) => m[1]);
