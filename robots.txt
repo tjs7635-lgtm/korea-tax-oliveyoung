@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tjs7635-lgtm.github.io/korea-tax-oliveyoung/sitemap.xml
